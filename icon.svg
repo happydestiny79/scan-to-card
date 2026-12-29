@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Scan-to-Card">
+  <rect width="128" height="128" rx="26" fill="#2f3a2f"/>
+  <rect x="24" y="30" width="80" height="68" rx="10" fill="#f6f1e7"/>
+  <rect x="34" y="40" width="60" height="8" rx="4" fill="#2f3a2f"/>
+  <rect x="34" y="56" width="42" height="6" rx="3" fill="#7a3e2e"/>
+  <rect x="34" y="70" width="52" height="6" rx="3" fill="#5b4b8a"/>
+  <path d="M92 82l14 14M106 82l-14 14" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>
+</svg>

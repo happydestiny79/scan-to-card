@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f3a2f">
+  <title>Scan-to-Card — Board Game Shelf</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <p class="kicker">Scan-to-Card</p>
+      <h1>Board Game Shelf</h1>
+    </div>
+    <nav class="view-switch" aria-label="Views">
+      <button class="tab is-active" data-view="scan" type="button">Scan</button>
+      <button class="tab" data-view="shelf" type="button">Shelf <span id="shelfCount" class="pill">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-scan" class="view is-active" aria-labelledby="scanTitle">
+      <div class="panel">
+        <h2 id="scanTitle">Scan a box</h2>
+        <p class="muted">Photograph the cover or choose an image. Then confirm the title — the app won’t guess.</p>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or photograph a board game box">
+          <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+          <img id="preview" class="preview" alt="" hidden>
+          <div id="dropzoneText">
+            <span class="drop-icon" aria-hidden="true">▤</span>
+            <span>Tap to photograph or choose an image</span>
+          </div>
+        </div>
+
+        <div id="identifyPanel" class="identify" hidden>
+          <label for="gameSearch">Which game is this?</label>
+          <input id="gameSearch" type="search" autocomplete="off" placeholder="Type a title, publisher, or category">
+          <ul id="searchResults" class="results" aria-live="polite"></ul>
+          <p id="searchEmpty" class="muted" hidden>No matches. Try a shorter word.</p>
+        </div>
+
+        <div class="actions">
+          <button id="browseCatalog" class="btn btn-ghost" type="button">No photo? Search the catalog</button>
+          <button id="clearPhoto" class="btn btn-ghost" type="button" hidden>Clear</button>
+          <button id="addCard" class="btn btn-primary" type="button" disabled>Add to shelf</button>
+        </div>
+
+        <p class="fineprint">50 games in the seed catalog. Shelf stays in this browser.</p>
+      </div>
+    </section>
+
+    <section id="view-shelf" class="view" aria-labelledby="shelfTitle" hidden>
+      <div class="panel">
+        <div class="shelf-head">
+          <h2 id="shelfTitle">Your shelf</h2>
+          <div class="tools">
+            <button id="exportBtn" class="btn btn-ghost" type="button">Export JSON</button>
+            <label class="btn btn-ghost" for="importInput">Import JSON<input id="importInput" type="file" accept="application/json" hidden></label>
+          </div>
+        </div>
+        <p id="shelfEmpty" class="empty">No games yet. Scan your first box or use <button type="button" class="linkbtn" data-goto="scan">Scan</button>.</p>
+        <div id="shelfGrid" class="shelf-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="status" role="status"></span>
+    <button id="clearAll" class="btn btn-small btn-ghost" type="button">Clear shelf</button>
+  </footer>
+
+  <dialog id="cardDialog">
+    <div class="dialog-inner">
+      <button id="dialogClose" class="dialog-close" type="button" aria-label="Close">×</button>
+      <div id="dialogBody" class="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

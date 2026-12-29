@@ -2,6 +2,9 @@
 
 A static web/PWA that turns a board-game box into a card and pins it to a shelf.
 
+**Live:** <https://happydestiny79.github.io/scan-to-card/>
+**Repo:** <https://github.com/happydestiny79/scan-to-card>
+
 ## Run locally
 
 ```bash

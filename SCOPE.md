@@ -40,7 +40,9 @@ A card-first shelf of board games. Photograph or select a box, confirm the title
 4. Mobile pass + smoke test.
 
 ## Build status — 2026-12-29
-Slice one is built and smoke-tested locally:
+Slice one is built, smoke-tested, and live:
+- Live: <https://happydestiny79.github.io/scan-to-card/>
+- Repo: <https://github.com/happydestiny79/scan-to-card>
 - Static app loads with 50 catalog entries; search/select/add works.
 - Shelf persists in localStorage; reload keeps cards; dialog note saves; remove and clear work.
 - Export produces a valid JSON blob; import round-trips a two-game file.

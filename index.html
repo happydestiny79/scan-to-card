@@ -85,5 +85,12 @@
 
   <script src="catalog.js?v=20261230a"></script>
   <script src="app.js?v=20261230a"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

@@ -46,6 +46,7 @@ A card-first shelf of board games. Photograph or select a box, confirm the title
 Cover-art and photo-thumbnail pass is built and locally tested:
 - 50/50 catalog entries have a BGG ID and a real local cover file; all 50 cover URLs return 200.
 - 50/50 `bggMetadata` records from BGG pages; year/player/time use BGG values, with 18 edition notes and BGG titles for Connect Four/Take 5. Blade Runner has no BGG playtime.
+- Service worker v3: app shell precached and covers runtime-cached; offline reload keeps the shelf and cover after a first online load.
 - Blade Runner corrected to its actual BGG record: 2012, Warp Spawn Games; playtime marked as an estimate.
 - Scan flow stores a 480px JPEG thumbnail in IndexedDB when a photo is attached; changing/removing a photo works; removing a game or clearing the shelf deletes its photo key(s).
 - Shelf cards and dialogs show covers/thumbnails; export/import still round-trips game data only.
@@ -55,4 +56,4 @@ Cover-art and photo-thumbnail pass is built and locally tested:
 ## Build status — 2026-12-29
 Slice one was built and smoke-tested with the original 50-game seed catalog.
 
-Known limits: manual title confirm only; metadata is BGG-page verified for year, player counts, and play time, while publisher is edition-specific and 18 entries carry edition notes; no service worker/offline pass; photos are local-only and excluded from export/import.
+Known limits: manual title confirm only; metadata is BGG-page verified for year, player counts, and play time, while publisher is edition-specific and 18 entries carry edition notes; the service worker is app-shell/offline-cache only and needs a first online load, with no background sync or notifications; photos are local-only and excluded from export/import.

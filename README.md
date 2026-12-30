@@ -27,6 +27,7 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 - The details dialog shows the edition note when the catalog edition differs from the BGG entry.
 - Export/import JSON for backing up or moving a shelf (game data only; photos stay local).
 - Responsive mobile layout; no build step.
+- PWA service worker: app shell and covers are cached for offline use after the first load.
 
 ## Catalog
 
@@ -54,7 +55,7 @@ The catalog metadata is BGG-page verified for year, player counts, and play time
 
 - No automatic image recognition: the photo is a cue, and the user confirms the title.
 - Photos are stored only in this browser’s IndexedDB; export/import includes game data, not photos.
-- No service worker/offline pass yet.
+- Service worker is app-shell/offline-cache only: no background sync, notifications, or push; the first load must be online.
 - No accounts, payments, app stores, multiplayer, or user-created games.
 
 ## Deploy

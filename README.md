@@ -23,6 +23,8 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 - Search by title, publisher, year, or category; select a game to add it.
 - Shelf grid, card details, note editing, remove, and clear shelf.
 - Optional photo thumbnails, stored per browser in IndexedDB at up to 480px.
+- BGG metadata pass: year, player counts, and play time from each game’s BGG page, with edition notes where the catalog edition differs.
+- The details dialog shows the edition note when the catalog edition differs from the BGG entry.
 - Export/import JSON for backing up or moving a shelf (game data only; photos stay local).
 - Responsive mobile layout; no build step.
 
@@ -44,7 +46,9 @@ PY
 
 All 50 entries have a BGG ID and a cover downloaded from the live BGG page into `covers/<bggId>.<ext>`. Cover art is copyrighted; it is included for collection display with a BoardGameGeek credit/link, not as an endorsement by BGG.
 
-The catalog metadata (publisher, year, player counts, times, categories) is seed data, not a full BGG metadata audit. The Blade Runner entry was corrected to its actual BGG record (2012, Warp Spawn Games), and its playtime is marked as an estimate in `dataNote` because BGG does not list one. BGG’s XML API requires an application token; this slice does not call it. Later: apply for a BGG token or use a licensed dataset for a full metadata pass.
+A BGG metadata pass was completed on 2026-12-30: every entry has a `bggMetadata` record from its BGG page (title, year, players, time, publisher). `year`, `minPlayers`/`maxPlayers`, and `playTimeMin`/`playTimeMax` use BGG values. `publisher` remains the catalog’s edition-specific publisher/distributor; `bggMetadata.publisher` is BGG’s primary publisher. `editionNote` records when the catalog edition differs from the BGG entry (18 entries), and `bggTitle` records BGG’s title when it differs (Connect Four, Take 5). Blade Runner has no BGG playtime; its 20–30 min remains an estimate in `dataNote`.
+
+The catalog metadata is BGG-page verified for year, player counts, and play time; publisher is edition-specific. BoardGameGeek’s XML API requires an application token; this slice does not call it. Later: apply for a BGG token or use a licensed dataset for a full API-backed sync.
 
 ## Limits
 

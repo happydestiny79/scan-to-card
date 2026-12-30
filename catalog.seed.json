@@ -6,15 +6,29 @@
     "year": 1995,
     "minPlayers": 3,
     "maxPlayers": 4,
-    "playTimeMin": 45,
-    "playTimeMax": 60,
+    "playTimeMin": 60,
+    "playTimeMax": 120,
     "categories": [
       "strategy",
       "trading"
     ],
     "bggId": 13,
     "coverUrl": "covers/13.png",
-    "bggUrl": "https://boardgamegeek.com/boardgame/13"
+    "bggUrl": "https://boardgamegeek.com/boardgame/13",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Catan",
+      "year": 1995,
+      "players": [
+        3,
+        4
+      ],
+      "time": [
+        60,
+        120
+      ],
+      "publisher": "KOSMOS"
+    }
   },
   {
     "id": "ticket-to-ride",
@@ -31,7 +45,21 @@
     ],
     "bggId": 9209,
     "coverUrl": "covers/9209.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/9209"
+    "bggUrl": "https://boardgamegeek.com/boardgame/9209",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Ticket to Ride",
+      "year": 2004,
+      "players": [
+        2,
+        5
+      ],
+      "time": [
+        30,
+        60
+      ],
+      "publisher": "Days of Wonder"
+    }
   },
   {
     "id": "pandemic",
@@ -47,14 +75,28 @@
     ],
     "bggId": 30549,
     "coverUrl": "covers/30549.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/30549"
+    "bggUrl": "https://boardgamegeek.com/boardgame/30549",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Pandemic",
+      "year": 2008,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        45,
+        45
+      ],
+      "publisher": "Z-Man Games"
+    }
   },
   {
     "id": "codenames",
     "title": "Codenames",
     "publisher": "Czech Games Edition",
     "year": 2015,
-    "minPlayers": 4,
+    "minPlayers": 2,
     "maxPlayers": 8,
     "playTimeMin": 15,
     "playTimeMax": 15,
@@ -65,7 +107,21 @@
     "playersNote": "teams",
     "bggId": 178900,
     "coverUrl": "covers/178900.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/178900"
+    "bggUrl": "https://boardgamegeek.com/boardgame/178900",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Codenames",
+      "year": 2015,
+      "players": [
+        2,
+        8
+      ],
+      "time": [
+        15,
+        15
+      ],
+      "publisher": "Czech Games Edition (CGE)"
+    }
   },
   {
     "id": "azul",
@@ -75,14 +131,28 @@
     "minPlayers": 2,
     "maxPlayers": 4,
     "playTimeMin": 30,
-    "playTimeMax": 30,
+    "playTimeMax": 45,
     "categories": [
       "abstract",
       "tile-laying"
     ],
     "bggId": 230802,
     "coverUrl": "covers/230802.png",
-    "bggUrl": "https://boardgamegeek.com/boardgame/230802"
+    "bggUrl": "https://boardgamegeek.com/boardgame/230802",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Azul",
+      "year": 2017,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        30,
+        45
+      ],
+      "publisher": "Next Move Games, Plan B Games"
+    }
   },
   {
     "id": "splendor",
@@ -99,7 +169,21 @@
     ],
     "bggId": 148228,
     "coverUrl": "covers/148228.png",
-    "bggUrl": "https://boardgamegeek.com/boardgame/148228"
+    "bggUrl": "https://boardgamegeek.com/boardgame/148228",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Splendor",
+      "year": 2014,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        30,
+        30
+      ],
+      "publisher": "Space Cowboys"
+    }
   },
   {
     "id": "wingspan",
@@ -116,16 +200,30 @@
     ],
     "bggId": 266192,
     "coverUrl": "covers/266192.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/266192"
+    "bggUrl": "https://boardgamegeek.com/boardgame/266192",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Wingspan",
+      "year": 2019,
+      "players": [
+        1,
+        5
+      ],
+      "time": [
+        40,
+        70
+      ],
+      "publisher": "Stonemaier Games"
+    }
   },
   {
     "id": "carcassonne",
     "title": "Carcassonne",
     "publisher": "Hans im Glück",
-    "year": 2001,
+    "year": 2000,
     "minPlayers": 2,
     "maxPlayers": 5,
-    "playTimeMin": 35,
+    "playTimeMin": 30,
     "playTimeMax": 45,
     "categories": [
       "tile-laying",
@@ -133,14 +231,29 @@
     ],
     "bggId": 822,
     "coverUrl": "covers/822.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/822"
+    "bggUrl": "https://boardgamegeek.com/boardgame/822",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Carcassonne",
+      "year": 2000,
+      "players": [
+        2,
+        5
+      ],
+      "time": [
+        30,
+        45
+      ],
+      "publisher": "Hans im Glück"
+    },
+    "editionNote": "BGG ID 822 is the 2000 Carcassonne entry. The catalog edition was 2001 Carcassonne."
   },
   {
     "id": "7-wonders",
     "title": "7 Wonders",
     "publisher": "Reposube",
     "year": 2010,
-    "minPlayers": 3,
+    "minPlayers": 2,
     "maxPlayers": 7,
     "playTimeMin": 30,
     "playTimeMax": 30,
@@ -150,7 +263,21 @@
     ],
     "bggId": 68448,
     "coverUrl": "covers/68448.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/68448"
+    "bggUrl": "https://boardgamegeek.com/boardgame/68448",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "7 Wonders",
+      "year": 2010,
+      "players": [
+        2,
+        7
+      ],
+      "time": [
+        30,
+        30
+      ],
+      "publisher": "Repos Production"
+    }
   },
   {
     "id": "dominion",
@@ -166,7 +293,21 @@
     ],
     "bggId": 36218,
     "coverUrl": "covers/36218.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/36218"
+    "bggUrl": "https://boardgamegeek.com/boardgame/36218",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Dominion",
+      "year": 2008,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        30,
+        30
+      ],
+      "publisher": "Rio Grande Games"
+    }
   },
   {
     "id": "monopoly",
@@ -176,31 +317,60 @@
     "minPlayers": 2,
     "maxPlayers": 8,
     "playTimeMin": 60,
-    "playTimeMax": 120,
+    "playTimeMax": 180,
     "categories": [
       "economic",
       "strategy"
     ],
     "bggId": 1406,
     "coverUrl": "covers/1406.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/1406"
+    "bggUrl": "https://boardgamegeek.com/boardgame/1406",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Monopoly",
+      "year": 1935,
+      "players": [
+        2,
+        8
+      ],
+      "time": [
+        60,
+        180
+      ],
+      "publisher": "Parker Brothers"
+    }
   },
   {
     "id": "risk",
     "title": "Risk",
     "publisher": "Hasbro / Milton Bradley",
-    "year": 1957,
+    "year": 1959,
     "minPlayers": 2,
-    "maxPlayers": 12,
-    "playTimeMin": 60,
-    "playTimeMax": 180,
+    "maxPlayers": 6,
+    "playTimeMin": 120,
+    "playTimeMax": 120,
     "categories": [
       "strategy",
       "wargame"
     ],
     "bggId": 181,
     "coverUrl": "covers/181.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/181"
+    "bggUrl": "https://boardgamegeek.com/boardgame/181",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Risk",
+      "year": 1959,
+      "players": [
+        2,
+        6
+      ],
+      "time": [
+        120,
+        120
+      ],
+      "publisher": "Parker Brothers"
+    },
+    "editionNote": "BGG ID 181 is the 1959 Risk entry. The catalog edition was 1957 Risk."
   },
   {
     "id": "scrabble",
@@ -209,15 +379,29 @@
     "year": 1948,
     "minPlayers": 2,
     "maxPlayers": 4,
-    "playTimeMin": 30,
-    "playTimeMax": 120,
+    "playTimeMin": 90,
+    "playTimeMax": 90,
     "categories": [
       "word",
       "strategy"
     ],
     "bggId": 320,
     "coverUrl": "covers/320.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/320"
+    "bggUrl": "https://boardgamegeek.com/boardgame/320",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Scrabble",
+      "year": 1948,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        90,
+        90
+      ],
+      "publisher": "(Unknown), Alga, Barnes & Noble, Borras Plana S.A."
+    }
   },
   {
     "id": "uno",
@@ -234,7 +418,21 @@
     ],
     "bggId": 2223,
     "coverUrl": "covers/2223.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/2223"
+    "bggUrl": "https://boardgamegeek.com/boardgame/2223",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "UNO",
+      "year": 1971,
+      "players": [
+        2,
+        10
+      ],
+      "time": [
+        30,
+        30
+      ],
+      "publisher": "(Self-Published), (Unknown), AMIGO, AS Manufacturas"
+    }
   },
   {
     "id": "connect-4",
@@ -251,23 +449,54 @@
     ],
     "bggId": 2719,
     "coverUrl": "covers/2719.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/2719"
+    "bggUrl": "https://boardgamegeek.com/boardgame/2719",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Connect Four",
+      "year": 1974,
+      "players": [
+        2,
+        2
+      ],
+      "time": [
+        10,
+        10
+      ],
+      "publisher": "Milton Bradley"
+    },
+    "bggTitle": "Connect Four",
+    "editionNote": "BGG ID 2719 is the 1974 Connect Four entry. The catalog uses the common name “Connect 4.”"
   },
   {
     "id": "jenga",
     "title": "Jenga",
     "publisher": "Hasbro",
-    "year": 1974,
+    "year": 1983,
     "minPlayers": 1,
-    "maxPlayers": 1,
-    "playTimeMin": 10,
-    "playTimeMax": 10,
+    "maxPlayers": 8,
+    "playTimeMin": 20,
+    "playTimeMax": 20,
     "categories": [
       "dexterity"
     ],
     "bggId": 2452,
     "coverUrl": "covers/2452.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/2452"
+    "bggUrl": "https://boardgamegeek.com/boardgame/2452",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Jenga",
+      "year": 1983,
+      "players": [
+        1,
+        8
+      ],
+      "time": [
+        20,
+        20
+      ],
+      "publisher": "(Unknown), 8th Wonder, Barnes & Noble, Borras Plana S.A."
+    },
+    "editionNote": "BGG ID 2452 is the 1983 Jenga entry. The catalog edition was 1974 Jenga."
   },
   {
     "id": "twister",
@@ -276,8 +505,8 @@
     "year": 1966,
     "minPlayers": 2,
     "maxPlayers": 4,
-    "playTimeMin": 15,
-    "playTimeMax": 15,
+    "playTimeMin": 10,
+    "playTimeMax": 10,
     "categories": [
       "party",
       "dexterity"
@@ -285,24 +514,53 @@
     "playersNote": "spinner required",
     "bggId": 5894,
     "coverUrl": "covers/5894.png",
-    "bggUrl": "https://boardgamegeek.com/boardgame/5894"
+    "bggUrl": "https://boardgamegeek.com/boardgame/5894",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Twister",
+      "year": 1966,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        10,
+        10
+      ],
+      "publisher": "Milton Bradley"
+    }
   },
   {
     "id": "operation",
     "title": "Operation",
     "publisher": "Hasbro",
-    "year": 1965,
-    "minPlayers": 1,
-    "maxPlayers": 1,
-    "playTimeMin": 20,
-    "playTimeMax": 20,
+    "year": 2005,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "playTimeMin": 15,
+    "playTimeMax": 15,
     "categories": [
       "dexterity",
       "party"
     ],
     "bggId": 33292,
     "coverUrl": "covers/33292.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/33292"
+    "bggUrl": "https://boardgamegeek.com/boardgame/33292",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Operation",
+      "year": 2005,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        15,
+        15
+      ],
+      "publisher": "MB Jeux, MB Spellen, Milton Bradley"
+    },
+    "editionNote": "BGG ID 33292 is the 2005 Operation entry. The catalog edition was 1965 Operation."
   },
   {
     "id": "guess-who",
@@ -311,48 +569,92 @@
     "year": 1979,
     "minPlayers": 2,
     "maxPlayers": 2,
-    "playTimeMin": 10,
-    "playTimeMax": 10,
+    "playTimeMin": 20,
+    "playTimeMax": 20,
     "categories": [
       "deduction"
     ],
     "bggId": 4143,
     "coverUrl": "covers/4143.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/4143"
+    "bggUrl": "https://boardgamegeek.com/boardgame/4143",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Guess Who?",
+      "year": 1979,
+      "players": [
+        2,
+        2
+      ],
+      "time": [
+        20,
+        20
+      ],
+      "publisher": "(Unknown), Bandai S.A., Cartamundi, Chad Valley Co Ltd."
+    }
   },
   {
     "id": "battleship",
     "title": "Battleship",
     "publisher": "Hasbro",
-    "year": 1967,
+    "year": 1931,
     "minPlayers": 2,
     "maxPlayers": 2,
-    "playTimeMin": 15,
-    "playTimeMax": 15,
+    "playTimeMin": 30,
+    "playTimeMax": 30,
     "categories": [
       "strategy",
       "deduction"
     ],
     "bggId": 2425,
     "coverUrl": "covers/2425.png",
-    "bggUrl": "https://boardgamegeek.com/boardgame/2425"
+    "bggUrl": "https://boardgamegeek.com/boardgame/2425",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Battleship",
+      "year": 1931,
+      "players": [
+        2,
+        2
+      ],
+      "time": [
+        30,
+        30
+      ],
+      "publisher": "(Unknown), 3M, Action Games and Toys Ltd, AG Müller (AGMüller)"
+    },
+    "editionNote": "BGG ID 2425 is the 1931 Battleship entry. The catalog edition was 1967 Battleship."
   },
   {
     "id": "stratego",
     "title": "Stratego",
     "publisher": "Hasbro / Milton Bradley",
-    "year": 1958,
+    "year": 1946,
     "minPlayers": 2,
     "maxPlayers": 2,
-    "playTimeMin": 30,
-    "playTimeMax": 60,
+    "playTimeMin": 45,
+    "playTimeMax": 45,
     "categories": [
       "strategy",
       "hidden-info"
     ],
     "bggId": 1917,
     "coverUrl": "covers/1917.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/1917"
+    "bggUrl": "https://boardgamegeek.com/boardgame/1917",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Stratego",
+      "year": 1946,
+      "players": [
+        2,
+        2
+      ],
+      "time": [
+        45,
+        45
+      ],
+      "publisher": "Carlit"
+    },
+    "editionNote": "BGG ID 1917 is the 1946 Stratego entry. The catalog edition was 1958 Stratego."
   },
   {
     "id": "betrayal-house-on-the-hill",
@@ -369,7 +671,21 @@
     ],
     "bggId": 10547,
     "coverUrl": "covers/10547.png",
-    "bggUrl": "https://boardgamegeek.com/boardgame/10547"
+    "bggUrl": "https://boardgamegeek.com/boardgame/10547",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Betrayal at House on the Hill",
+      "year": 2004,
+      "players": [
+        3,
+        6
+      ],
+      "time": [
+        60,
+        60
+      ],
+      "publisher": "Avalon Hill, Wizards of the Coast"
+    }
   },
   {
     "id": "gloomhaven",
@@ -379,14 +695,28 @@
     "minPlayers": 1,
     "maxPlayers": 4,
     "playTimeMin": 60,
-    "playTimeMax": 90,
+    "playTimeMax": 120,
     "categories": [
       "cooperative",
       "dungeon-crawler"
     ],
     "bggId": 174430,
     "coverUrl": "covers/174430.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/174430"
+    "bggUrl": "https://boardgamegeek.com/boardgame/174430",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Gloomhaven",
+      "year": 2017,
+      "players": [
+        1,
+        4
+      ],
+      "time": [
+        60,
+        120
+      ],
+      "publisher": "Cephalofair Games"
+    }
   },
   {
     "id": "spirit-island",
@@ -403,7 +733,21 @@
     ],
     "bggId": 162886,
     "coverUrl": "covers/162886.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/162886"
+    "bggUrl": "https://boardgamegeek.com/boardgame/162886",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Spirit Island",
+      "year": 2017,
+      "players": [
+        1,
+        4
+      ],
+      "time": [
+        90,
+        120
+      ],
+      "publisher": "Greater Than Games, LLC"
+    }
   },
   {
     "id": "blade-runner",
@@ -422,7 +766,18 @@
     "bggId": 228289,
     "coverUrl": "covers/228289.jpg",
     "bggUrl": "https://boardgamegeek.com/boardgame/228289",
-    "dataNote": "BGG does not list a playtime; 20-30 min is an estimate."
+    "dataNote": "BGG does not list a playtime; 20-30 min is an estimate.",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Blade Runner",
+      "year": 2012,
+      "players": [
+        2,
+        4
+      ],
+      "time": null,
+      "publisher": "Warp Spawn Games"
+    }
   },
   {
     "id": "ark-nova",
@@ -432,14 +787,28 @@
     "minPlayers": 1,
     "maxPlayers": 4,
     "playTimeMin": 90,
-    "playTimeMax": 120,
+    "playTimeMax": 150,
     "categories": [
       "engine-building",
       "zoology"
     ],
     "bggId": 342942,
     "coverUrl": "covers/342942.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/342942"
+    "bggUrl": "https://boardgamegeek.com/boardgame/342942",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Ark Nova",
+      "year": 2021,
+      "players": [
+        1,
+        4
+      ],
+      "time": [
+        90,
+        150
+      ],
+      "publisher": "Feuerland Spiele"
+    }
   },
   {
     "id": "terraforming-mars",
@@ -448,7 +817,7 @@
     "year": 2016,
     "minPlayers": 1,
     "maxPlayers": 5,
-    "playTimeMin": 90,
+    "playTimeMin": 120,
     "playTimeMax": 120,
     "categories": [
       "engine-building",
@@ -456,7 +825,21 @@
     ],
     "bggId": 167791,
     "coverUrl": "covers/167791.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/167791"
+    "bggUrl": "https://boardgamegeek.com/boardgame/167791",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Terraforming Mars",
+      "year": 2016,
+      "players": [
+        1,
+        5
+      ],
+      "time": [
+        120,
+        120
+      ],
+      "publisher": "FryxGames"
+    }
   },
   {
     "id": "scythe",
@@ -465,15 +848,29 @@
     "year": 2016,
     "minPlayers": 1,
     "maxPlayers": 5,
-    "playTimeMin": 90,
-    "playTimeMax": 120,
+    "playTimeMin": 115,
+    "playTimeMax": 115,
     "categories": [
       "area-control",
       "strategy"
     ],
     "bggId": 169786,
     "coverUrl": "covers/169786.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/169786"
+    "bggUrl": "https://boardgamegeek.com/boardgame/169786",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Scythe",
+      "year": 2016,
+      "players": [
+        1,
+        5
+      ],
+      "time": [
+        115,
+        115
+      ],
+      "publisher": "Stonemaier Games"
+    }
   },
   {
     "id": "concordia",
@@ -482,58 +879,101 @@
     "year": 2013,
     "minPlayers": 2,
     "maxPlayers": 5,
-    "playTimeMin": 90,
-    "playTimeMax": 90,
+    "playTimeMin": 100,
+    "playTimeMax": 100,
     "categories": [
       "economic",
       "strategy"
     ],
     "bggId": 124361,
     "coverUrl": "covers/124361.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/124361"
+    "bggUrl": "https://boardgamegeek.com/boardgame/124361",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Concordia",
+      "year": 2013,
+      "players": [
+        2,
+        5
+      ],
+      "time": [
+        100,
+        100
+      ],
+      "publisher": "PD-Verlag"
+    }
   },
   {
     "id": "puerto-rico",
     "title": "Puerto Rico",
     "publisher": "Rio Grande Games",
     "year": 2002,
-    "minPlayers": 2,
-    "maxPlayers": 4,
+    "minPlayers": 3,
+    "maxPlayers": 5,
     "playTimeMin": 90,
-    "playTimeMax": 120,
+    "playTimeMax": 150,
     "categories": [
       "economic",
       "worker-placement"
     ],
     "bggId": 3076,
     "coverUrl": "covers/3076.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/3076"
+    "bggUrl": "https://boardgamegeek.com/boardgame/3076",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Puerto Rico",
+      "year": 2002,
+      "players": [
+        3,
+        5
+      ],
+      "time": [
+        90,
+        150
+      ],
+      "publisher": "alea, Ravensburger AG"
+    }
   },
   {
     "id": "agricola",
     "title": "Agricola",
     "publisher": "Hans im Glück",
-    "year": 2008,
+    "year": 2007,
     "minPlayers": 1,
     "maxPlayers": 5,
     "playTimeMin": 30,
-    "playTimeMax": 60,
+    "playTimeMax": 150,
     "categories": [
       "worker-placement",
       "farming"
     ],
     "bggId": 31260,
     "coverUrl": "covers/31260.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/31260"
+    "bggUrl": "https://boardgamegeek.com/boardgame/31260",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Agricola",
+      "year": 2007,
+      "players": [
+        1,
+        5
+      ],
+      "time": [
+        30,
+        150
+      ],
+      "publisher": "Lookout Games"
+    },
+    "editionNote": "BGG ID 31260 is the 2007 Agricola entry. The catalog edition was 2008 Agricola."
   },
   {
     "id": "viticulture",
     "title": "Viticulture",
     "publisher": "Snowbird Games",
     "year": 2013,
-    "minPlayers": 1,
+    "minPlayers": 2,
     "maxPlayers": 6,
-    "playTimeMin": 60,
+    "playTimeMin": 90,
     "playTimeMax": 90,
     "categories": [
       "worker-placement",
@@ -541,16 +981,30 @@
     ],
     "bggId": 128621,
     "coverUrl": "covers/128621.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/128621"
+    "bggUrl": "https://boardgamegeek.com/boardgame/128621",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Viticulture",
+      "year": 2013,
+      "players": [
+        2,
+        6
+      ],
+      "time": [
+        90,
+        90
+      ],
+      "publisher": "Stonemaier Games"
+    }
   },
   {
     "id": "brass-birmingham",
     "title": "Brass: Birmingham",
     "publisher": "Gamewright",
     "year": 2018,
-    "minPlayers": 1,
+    "minPlayers": 2,
     "maxPlayers": 4,
-    "playTimeMin": 90,
+    "playTimeMin": 60,
     "playTimeMax": 120,
     "categories": [
       "economic",
@@ -558,7 +1012,21 @@
     ],
     "bggId": 224517,
     "coverUrl": "covers/224517.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/224517"
+    "bggUrl": "https://boardgamegeek.com/boardgame/224517",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Brass: Birmingham",
+      "year": 2018,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        60,
+        120
+      ],
+      "publisher": "Roxley"
+    }
   },
   {
     "id": "everdell",
@@ -575,13 +1043,27 @@
     ],
     "bggId": 199792,
     "coverUrl": "covers/199792.png",
-    "bggUrl": "https://boardgamegeek.com/boardgame/199792"
+    "bggUrl": "https://boardgamegeek.com/boardgame/199792",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Everdell",
+      "year": 2018,
+      "players": [
+        1,
+        4
+      ],
+      "time": [
+        40,
+        80
+      ],
+      "publisher": "Starling Games (II)"
+    }
   },
   {
     "id": "castle-panic",
     "title": "Castle Panic",
     "publisher": "The Game Mechanic",
-    "year": 2008,
+    "year": 2009,
     "minPlayers": 1,
     "maxPlayers": 6,
     "playTimeMin": 30,
@@ -592,13 +1074,28 @@
     ],
     "bggId": 43443,
     "coverUrl": "covers/43443.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/43443"
+    "bggUrl": "https://boardgamegeek.com/boardgame/43443",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Castle Panic",
+      "year": 2009,
+      "players": [
+        1,
+        6
+      ],
+      "time": [
+        30,
+        60
+      ],
+      "publisher": "Fireside Games"
+    },
+    "editionNote": "BGG ID 43443 is the 2009 Castle Panic entry. The catalog edition was 2008 Castle Panic."
   },
   {
     "id": "resistance-avalan",
     "title": "The Resistance: Avalon",
     "publisher": "Runeweb Studios",
-    "year": 2009,
+    "year": 2012,
     "minPlayers": 5,
     "maxPlayers": 10,
     "playTimeMin": 30,
@@ -609,7 +1106,22 @@
     ],
     "bggId": 128882,
     "coverUrl": "covers/128882.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/128882"
+    "bggUrl": "https://boardgamegeek.com/boardgame/128882",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "The Resistance: Avalon",
+      "year": 2012,
+      "players": [
+        5,
+        10
+      ],
+      "time": [
+        30,
+        30
+      ],
+      "publisher": "Indie Boards & Cards"
+    },
+    "editionNote": "BGG ID 128882 is the 2012 The Resistance: Avalon entry. The catalog edition was 2009 The Resistance: Avalon."
   },
   {
     "id": "mysterium",
@@ -618,21 +1130,35 @@
     "year": 2015,
     "minPlayers": 2,
     "maxPlayers": 7,
-    "playTimeMin": 45,
-    "playTimeMax": 45,
+    "playTimeMin": 42,
+    "playTimeMax": 42,
     "categories": [
       "cooperative",
       "deduction"
     ],
     "bggId": 181304,
     "coverUrl": "covers/181304.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/181304"
+    "bggUrl": "https://boardgamegeek.com/boardgame/181304",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Mysterium",
+      "year": 2015,
+      "players": [
+        2,
+        7
+      ],
+      "time": [
+        42,
+        42
+      ],
+      "publisher": "Libellud"
+    }
   },
   {
     "id": "deception-murder-hong-kong",
     "title": "Deception: Murder in Hong Kong",
     "publisher": "Dive Games",
-    "year": 2017,
+    "year": 2014,
     "minPlayers": 4,
     "maxPlayers": 12,
     "playTimeMin": 20,
@@ -643,41 +1169,86 @@
     ],
     "bggId": 156129,
     "coverUrl": "covers/156129.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/156129"
+    "bggUrl": "https://boardgamegeek.com/boardgame/156129",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Deception: Murder in Hong Kong",
+      "year": 2014,
+      "players": [
+        4,
+        12
+      ],
+      "time": [
+        20,
+        20
+      ],
+      "publisher": "Jolly Thinkers"
+    },
+    "editionNote": "BGG ID 156129 is the 2014 Deception: Murder in Hong Kong entry. The catalog edition was 2017 Deception: Murder in Hong Kong."
   },
   {
     "id": "just-one",
     "title": "Just One",
     "publisher": "Reposube",
-    "year": 2019,
+    "year": 2018,
     "minPlayers": 3,
     "maxPlayers": 7,
     "playTimeMin": 20,
-    "playTimeMax": 20,
+    "playTimeMax": 60,
     "categories": [
       "party",
       "word"
     ],
     "bggId": 254640,
     "coverUrl": "covers/254640.png",
-    "bggUrl": "https://boardgamegeek.com/boardgame/254640"
+    "bggUrl": "https://boardgamegeek.com/boardgame/254640",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Just One",
+      "year": 2018,
+      "players": [
+        3,
+        7
+      ],
+      "time": [
+        20,
+        60
+      ],
+      "publisher": "Repos Production"
+    },
+    "editionNote": "BGG ID 254640 is the 2018 Just One entry. The catalog edition was 2019 Just One."
   },
   {
     "id": "wavelength",
     "title": "Wavelength",
     "publisher": "Hellox / Reposube",
-    "year": 2018,
+    "year": 2019,
     "minPlayers": 2,
     "maxPlayers": 12,
     "playTimeMin": 30,
-    "playTimeMax": 30,
+    "playTimeMax": 45,
     "categories": [
       "party",
       "communication"
     ],
     "bggId": 262543,
     "coverUrl": "covers/262543.png",
-    "bggUrl": "https://boardgamegeek.com/boardgame/262543"
+    "bggUrl": "https://boardgamegeek.com/boardgame/262543",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Wavelength",
+      "year": 2019,
+      "players": [
+        2,
+        12
+      ],
+      "time": [
+        30,
+        45
+      ],
+      "publisher": "Palm Court"
+    },
+    "editionNote": "BGG ID 262543 is the 2019 Wavelength entry. The catalog edition was 2018 Wavelength."
   },
   {
     "id": "hanabi",
@@ -694,15 +1265,29 @@
     ],
     "bggId": 98778,
     "coverUrl": "covers/98778.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/98778"
+    "bggUrl": "https://boardgamegeek.com/boardgame/98778",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Hanabi",
+      "year": 2010,
+      "players": [
+        2,
+        5
+      ],
+      "time": [
+        25,
+        25
+      ],
+      "publisher": "ABACUSSPIELE, Cocktail Games"
+    }
   },
   {
     "id": "no-thanks",
     "title": "No Thanks!",
     "publisher": "Amigo Spiele",
-    "year": 2011,
+    "year": 2004,
     "minPlayers": 3,
-    "maxPlayers": 5,
+    "maxPlayers": 7,
     "playTimeMin": 20,
     "playTimeMax": 20,
     "categories": [
@@ -711,24 +1296,55 @@
     ],
     "bggId": 12942,
     "coverUrl": "covers/12942.png",
-    "bggUrl": "https://boardgamegeek.com/boardgame/12942"
+    "bggUrl": "https://boardgamegeek.com/boardgame/12942",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "No Thanks!",
+      "year": 2004,
+      "players": [
+        3,
+        7
+      ],
+      "time": [
+        20,
+        20
+      ],
+      "publisher": "AMIGO"
+    },
+    "editionNote": "BGG ID 12942 is the 2004 No Thanks! entry. The catalog edition was 2011 No Thanks!."
   },
   {
     "id": "6-nimmt",
     "title": "6 Nimmt!",
     "publisher": "Amigo Spiele",
-    "year": 2011,
+    "year": 1994,
     "minPlayers": 2,
     "maxPlayers": 10,
-    "playTimeMin": 20,
-    "playTimeMax": 20,
+    "playTimeMin": 45,
+    "playTimeMax": 45,
     "categories": [
       "push-your-luck",
       "card-game"
     ],
     "bggId": 432,
     "coverUrl": "covers/432.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/432"
+    "bggUrl": "https://boardgamegeek.com/boardgame/432",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Take 5",
+      "year": 1994,
+      "players": [
+        2,
+        10
+      ],
+      "time": [
+        45,
+        45
+      ],
+      "publisher": "AMIGO"
+    },
+    "bggTitle": "Take 5",
+    "editionNote": "BGG ID 432 is the 1994 Take 5 edition; the catalog uses the common 6 Nimmt! name."
   },
   {
     "id": "coup",
@@ -745,7 +1361,21 @@
     ],
     "bggId": 131357,
     "coverUrl": "covers/131357.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/131357"
+    "bggUrl": "https://boardgamegeek.com/boardgame/131357",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Coup",
+      "year": 2012,
+      "players": [
+        2,
+        6
+      ],
+      "time": [
+        15,
+        15
+      ],
+      "publisher": "Indie Boards & Cards, La Mame Games"
+    }
   },
   {
     "id": "love-letter",
@@ -762,13 +1392,27 @@
     ],
     "bggId": 129622,
     "coverUrl": "covers/129622.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/129622"
+    "bggUrl": "https://boardgamegeek.com/boardgame/129622",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Love Letter",
+      "year": 2012,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        20,
+        20
+      ],
+      "publisher": "Alderac Entertainment Group, Kanai Factory"
+    }
   },
   {
     "id": "for-sale",
     "title": "For Sale",
     "publisher": "Amigo Spiele",
-    "year": 2005,
+    "year": 1997,
     "minPlayers": 3,
     "maxPlayers": 6,
     "playTimeMin": 30,
@@ -779,31 +1423,61 @@
     ],
     "bggId": 172,
     "coverUrl": "covers/172.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/172"
+    "bggUrl": "https://boardgamegeek.com/boardgame/172",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "For Sale",
+      "year": 1997,
+      "players": [
+        3,
+        6
+      ],
+      "time": [
+        30,
+        30
+      ],
+      "publisher": "Eagle-Gryphon Games, IELLO, Ravensburger AG"
+    },
+    "editionNote": "BGG ID 172 is the 1997 For Sale entry. The catalog edition was 2005 For Sale."
   },
   {
     "id": "bohnanza",
     "title": "Bohnanza",
     "publisher": "Amigo Spiele",
-    "year": 1994,
-    "minPlayers": 2,
+    "year": 1997,
+    "minPlayers": 3,
     "maxPlayers": 7,
-    "playTimeMin": 30,
-    "playTimeMax": 30,
+    "playTimeMin": 45,
+    "playTimeMax": 45,
     "categories": [
       "trading",
       "card-game"
     ],
     "bggId": 11,
     "coverUrl": "covers/11.png",
-    "bggUrl": "https://boardgamegeek.com/boardgame/11"
+    "bggUrl": "https://boardgamegeek.com/boardgame/11",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Bohnanza",
+      "year": 1997,
+      "players": [
+        3,
+        7
+      ],
+      "time": [
+        45,
+        45
+      ],
+      "publisher": "AMIGO"
+    },
+    "editionNote": "BGG ID 11 is the 1997 Bohnanza entry. The catalog edition was 1994 Bohnanza."
   },
   {
     "id": "take-it-easy",
     "title": "Take It Easy",
     "publisher": "Sette Forme / Days of Wonder",
-    "year": 1997,
-    "minPlayers": 3,
+    "year": 1983,
+    "minPlayers": 1,
     "maxPlayers": 8,
     "playTimeMin": 20,
     "playTimeMax": 20,
@@ -813,7 +1487,22 @@
     ],
     "bggId": 128,
     "coverUrl": "covers/128.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/128"
+    "bggUrl": "https://boardgamegeek.com/boardgame/128",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Take it Easy!",
+      "year": 1983,
+      "players": [
+        1,
+        8
+      ],
+      "time": [
+        20,
+        20
+      ],
+      "publisher": "Burley Games, F.X. Schmid, Spear's Games"
+    },
+    "editionNote": "BGG ID 128 is the 1983 Take it Easy! entry. The catalog edition was 1997 Take It Easy."
   },
   {
     "id": "qwixx",
@@ -822,25 +1511,39 @@
     "year": 2012,
     "minPlayers": 2,
     "maxPlayers": 5,
-    "playTimeMin": 20,
-    "playTimeMax": 20,
+    "playTimeMin": 15,
+    "playTimeMax": 15,
     "categories": [
       "roll-write",
       "family"
     ],
     "bggId": 131260,
     "coverUrl": "covers/131260.jpg",
-    "bggUrl": "https://boardgamegeek.com/boardgame/131260"
+    "bggUrl": "https://boardgamegeek.com/boardgame/131260",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Qwixx",
+      "year": 2012,
+      "players": [
+        2,
+        5
+      ],
+      "time": [
+        15,
+        15
+      ],
+      "publisher": "Nürnberger-Spielkarten-Verlag"
+    }
   },
   {
     "id": "pictionary",
     "title": "Pictionary",
     "publisher": "Hasbro / Angel Games",
     "year": 1985,
-    "minPlayers": 4,
-    "maxPlayers": 8,
-    "playTimeMin": 30,
-    "playTimeMax": 30,
+    "minPlayers": 3,
+    "maxPlayers": 16,
+    "playTimeMin": 90,
+    "playTimeMax": 90,
     "categories": [
       "party",
       "drawing"
@@ -848,6 +1551,20 @@
     "playersNote": "teams",
     "bggId": 2281,
     "coverUrl": "covers/2281.png",
-    "bggUrl": "https://boardgamegeek.com/boardgame/2281"
+    "bggUrl": "https://boardgamegeek.com/boardgame/2281",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Pictionary",
+      "year": 1985,
+      "players": [
+        3,
+        16
+      ],
+      "time": [
+        90,
+        90
+      ],
+      "publisher": "(Unknown), APEX Spiel und Hobby, AS Company, CEFA (Celulosa Fabril S. A.)"
+    }
   }
 ]

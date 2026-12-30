@@ -509,6 +509,11 @@ dialog::backdrop {
   font-size: 0.78rem;
 }
 
+.edition-note {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+}
+
 .dialog-head h2 {
   margin: 0 0 2px;
   font-size: 1.3rem;

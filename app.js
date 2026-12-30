@@ -473,6 +473,7 @@
           <div><dt>Year</dt><dd>${game.year}</dd></div>
         </dl>
         <ul class="cats">${game.categories.map((category) => `<li>${escapeHtml(category)}</li>`).join('')}</ul>
+        ${game.editionNote ? `<p class="fineprint edition-note">${escapeHtml(game.editionNote)}</p>` : ''}
         <label for="dialogNote">Note</label>
         <textarea id="dialogNote" rows="3" placeholder="Where it sits, who likes it, next play…">${escapeHtml(entryNote)}</textarea>
         <p class="fineprint photo-note">Photo stays in this browser. Export/import includes game data, not photos.</p>

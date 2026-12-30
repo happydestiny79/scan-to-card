@@ -12,10 +12,10 @@ A card-first shelf of board games. Photograph or select a box, confirm the title
 
 ## Catalog
 - 50-game catalog. Every entry has a verified BGG ID and a locally downloaded cover image in `covers/<bggId>.<ext>`.
-- Metadata (publisher, year, player counts, times, categories) is seed data, not a full BGG metadata audit. Estimates and missing BGG data are marked in `dataNote`.
-- Blade Runner corrected to its actual BGG record: 2012, Warp Spawn Games, 2–4 players, card/bluffing/deduction; 20–30 min is an estimate because BGG lists no playtime.
+- Metadata: a 2026-12-30 BGG page pass added `bggMetadata` (title, year, players, time, publisher) to all 50 entries; `year`, player counts, and play time use BGG values. `publisher` remains the catalog’s edition-specific publisher/distributor; `bggMetadata.publisher` is BGG’s primary. `editionNote` records the 18 entries where the catalog edition differs, and `bggTitle` records BGG’s title when it differs (Connect Four, Take 5).
+- Blade Runner: BGG has no playtime; the 20–30 min range remains an estimate in `dataNote`.
 - Cover art is copyrighted; include the BGG credit/link and do not imply BGG endorsement. No live API in the static app.
-- Later: BGG application token or licensed dataset for a full metadata pass.
+- Later: BGG application token or licensed dataset for an API-backed sync.
 
 ## Card fields
 - `id`, `title`, `publisher`, `year`, `minPlayers`, `maxPlayers`, `playTimeMin`, `playTimeMax`, `categories` (2–4), optional `playersNote`.
@@ -45,7 +45,8 @@ A card-first shelf of board games. Photograph or select a box, confirm the title
 ## Build status — 2026-12-30
 Cover-art and photo-thumbnail pass is built and locally tested:
 - 50/50 catalog entries have a BGG ID and a real local cover file; all 50 cover URLs return 200.
-- Blade Runner corrected to its actual BGG record (2012, Warp Spawn Games); playtime marked as an estimate.
+- 50/50 `bggMetadata` records from BGG pages; year/player/time use BGG values, with 18 edition notes and BGG titles for Connect Four/Take 5. Blade Runner has no BGG playtime.
+- Blade Runner corrected to its actual BGG record: 2012, Warp Spawn Games; playtime marked as an estimate.
 - Scan flow stores a 480px JPEG thumbnail in IndexedDB when a photo is attached; changing/removing a photo works; removing a game or clearing the shelf deletes its photo key(s).
 - Shelf cards and dialogs show covers/thumbnails; export/import still round-trips game data only.
 - Mobile 390×844: no horizontal overflow, images load, dialog is capped at `100vh - 24px` and scrolls when needed.
@@ -54,4 +55,4 @@ Cover-art and photo-thumbnail pass is built and locally tested:
 ## Build status — 2026-12-29
 Slice one was built and smoke-tested with the original 50-game seed catalog.
 
-Known limits: manual title confirm only; catalog metadata is seed data, not a full BGG metadata audit; no service worker/offline pass; photos are local-only and excluded from export/import.
+Known limits: manual title confirm only; metadata is BGG-page verified for year, player counts, and play time, while publisher is edition-specific and 18 entries carry edition notes; no service worker/offline pass; photos are local-only and excluded from export/import.

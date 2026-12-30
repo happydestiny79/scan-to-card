@@ -71,7 +71,9 @@ window.CATALOG = [
     "playTimeMin": 45,
     "playTimeMax": 45,
     "categories": [
-      "cooperative"
+      "Co-operative Game",
+      "Deduction",
+      "Modern Game"
     ],
     "bggId": 30549,
     "coverUrl": "covers/30549.jpg",
@@ -289,7 +291,9 @@ window.CATALOG = [
     "playTimeMin": 30,
     "playTimeMax": 30,
     "categories": [
-      "deck-building"
+      "Card Game",
+      "Economic",
+      "Negotiation"
     ],
     "bggId": 36218,
     "coverUrl": "covers/36218.jpg",
@@ -477,7 +481,9 @@ window.CATALOG = [
     "playTimeMin": 20,
     "playTimeMax": 20,
     "categories": [
-      "dexterity"
+      "Dexterity",
+      "Dice",
+      "Party Game"
     ],
     "bggId": 2452,
     "coverUrl": "covers/2452.jpg",
@@ -572,7 +578,8 @@ window.CATALOG = [
     "playTimeMin": 20,
     "playTimeMax": 20,
     "categories": [
-      "deduction"
+      "Deduction",
+      "Memory"
     ],
     "bggId": 4143,
     "coverUrl": "covers/4143.jpg",
@@ -1565,6 +1572,650 @@ window.CATALOG = [
         90
       ],
       "publisher": "(Unknown), APEX Spiel und Hobby, AS Company, CEFA (Celulosa Fabril S. A.)"
+    }
+  },
+  {
+    "id": "7-wonders-duel",
+    "title": "7 Wonders Duel",
+    "publisher": "Repos Production",
+    "year": 2015,
+    "minPlayers": 2,
+    "maxPlayers": 2,
+    "playTimeMin": 30,
+    "playTimeMax": 30,
+    "categories": [
+      "Ancient",
+      "Card Game",
+      "City Building",
+      "Civilization"
+    ],
+    "bggId": 173346,
+    "coverUrl": "covers/173346.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/173346",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "7 Wonders Duel",
+      "year": 2015,
+      "players": [
+        2,
+        2
+      ],
+      "time": [
+        30,
+        30
+      ],
+      "publisher": "Repos Production"
+    }
+  },
+  {
+    "id": "patchwork",
+    "title": "Patchwork",
+    "publisher": "Lookout Games",
+    "year": 2014,
+    "minPlayers": 2,
+    "maxPlayers": 2,
+    "playTimeMin": 15,
+    "playTimeMax": 30,
+    "categories": [
+      "Abstract Strategy",
+      "Puzzle"
+    ],
+    "bggId": 163412,
+    "coverUrl": "covers/163412.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/163412",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Patchwork",
+      "year": 2014,
+      "players": [
+        2,
+        2
+      ],
+      "time": [
+        15,
+        30
+      ],
+      "publisher": "Lookout Games"
+    }
+  },
+  {
+    "id": "kingdomino",
+    "title": "Kingdomino",
+    "publisher": "Blue Orange Games",
+    "year": 2016,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "playTimeMin": 15,
+    "playTimeMax": 25,
+    "categories": [
+      "City Building",
+      "Medieval",
+      "Territory Building"
+    ],
+    "bggId": 204583,
+    "coverUrl": "covers/204583.png",
+    "bggUrl": "https://boardgamegeek.com/boardgame/204583",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Kingdomino",
+      "year": 2016,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        15,
+        25
+      ],
+      "publisher": "Blue Orange (EU), Blue Orange Games"
+    }
+  },
+  {
+    "id": "sushi-go",
+    "title": "Sushi Go!",
+    "publisher": "Gamewright",
+    "year": 2013,
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "playTimeMin": 15,
+    "playTimeMax": 15,
+    "categories": [
+      "Card Game",
+      "Party Game"
+    ],
+    "bggId": 133473,
+    "coverUrl": "covers/133473.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/133473",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Sushi Go!",
+      "year": 2013,
+      "players": [
+        2,
+        5
+      ],
+      "time": [
+        15,
+        15
+      ],
+      "publisher": "Adventureland Games, Gamewright"
+    }
+  },
+  {
+    "id": "spyfall",
+    "title": "Spyfall",
+    "publisher": "Hobby World",
+    "year": 2014,
+    "minPlayers": 3,
+    "maxPlayers": 8,
+    "playTimeMin": 15,
+    "playTimeMax": 15,
+    "categories": [
+      "Bluffing",
+      "Deduction",
+      "Party Game",
+      "Spies/Secret Agents"
+    ],
+    "bggId": 166384,
+    "coverUrl": "covers/166384.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/166384",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Spyfall",
+      "year": 2014,
+      "players": [
+        3,
+        8
+      ],
+      "time": [
+        15,
+        15
+      ],
+      "publisher": "Hobby World"
+    }
+  },
+  {
+    "id": "castles-of-burgundy",
+    "title": "The Castles of Burgundy",
+    "publisher": "alea",
+    "year": 2011,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "playTimeMin": 30,
+    "playTimeMax": 90,
+    "categories": [
+      "Dice",
+      "Medieval",
+      "Territory Building"
+    ],
+    "bggId": 84876,
+    "coverUrl": "covers/84876.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/84876",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "The Castles of Burgundy",
+      "year": 2011,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        30,
+        90
+      ],
+      "publisher": "alea, Ravensburger AG"
+    }
+  },
+  {
+    "id": "roll-for-the-galaxy",
+    "title": "Roll for the Galaxy",
+    "publisher": "Rio Grande Games",
+    "year": 2014,
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "playTimeMin": 45,
+    "playTimeMax": 45,
+    "categories": [
+      "Civilization",
+      "Economic",
+      "Science Fiction",
+      "Space Exploration"
+    ],
+    "bggId": 132531,
+    "coverUrl": "covers/132531.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/132531",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Roll for the Galaxy",
+      "year": 2014,
+      "players": [
+        2,
+        5
+      ],
+      "time": [
+        45,
+        45
+      ],
+      "publisher": "Rio Grande Games"
+    }
+  },
+  {
+    "id": "race-for-the-galaxy",
+    "title": "Race for the Galaxy",
+    "publisher": "Rio Grande Games",
+    "year": 2007,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "playTimeMin": 30,
+    "playTimeMax": 60,
+    "categories": [
+      "Card Game",
+      "Civilization",
+      "Economic",
+      "Science Fiction"
+    ],
+    "bggId": 28143,
+    "coverUrl": "covers/28143.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/28143",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Race for the Galaxy",
+      "year": 2007,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        30,
+        60
+      ],
+      "publisher": "Rio Grande Games"
+    }
+  },
+  {
+    "id": "stone-age",
+    "title": "Stone Age",
+    "publisher": "Hans im Glück",
+    "year": 2008,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "playTimeMin": 60,
+    "playTimeMax": 90,
+    "categories": [
+      "Dice",
+      "Prehistoric",
+      "Worker Placement"
+    ],
+    "bggId": 34635,
+    "coverUrl": "covers/34635.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/34635",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Stone Age",
+      "year": 2008,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        60,
+        90
+      ],
+      "publisher": "Hans im Glück"
+    }
+  },
+  {
+    "id": "camel-up",
+    "title": "Camel Up",
+    "publisher": "eggertspiele",
+    "year": 2014,
+    "minPlayers": 2,
+    "maxPlayers": 8,
+    "playTimeMin": 20,
+    "playTimeMax": 30,
+    "categories": [
+      "Animals",
+      "Dice",
+      "Racing"
+    ],
+    "bggId": 153938,
+    "coverUrl": "covers/153938.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/153938",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Camel Up",
+      "year": 2014,
+      "players": [
+        2,
+        8
+      ],
+      "time": [
+        20,
+        30
+      ],
+      "publisher": "eggertspiele"
+    }
+  },
+  {
+    "id": "telestrations",
+    "title": "Telestrations",
+    "publisher": "The Op Games",
+    "year": 2009,
+    "minPlayers": 4,
+    "maxPlayers": 8,
+    "playTimeMin": 30,
+    "playTimeMax": 30,
+    "categories": [
+      "Humor",
+      "Party Game",
+      "Real-time"
+    ],
+    "bggId": 46213,
+    "coverUrl": "covers/46213.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/46213",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Telestrations",
+      "year": 2009,
+      "players": [
+        4,
+        8
+      ],
+      "time": [
+        30,
+        30
+      ],
+      "publisher": "The Op Games"
+    }
+  },
+  {
+    "id": "times-up",
+    "title": "Time's Up!",
+    "publisher": "R&R Games",
+    "year": 1999,
+    "minPlayers": 4,
+    "maxPlayers": 18,
+    "playTimeMin": 90,
+    "playTimeMax": 90,
+    "categories": [
+      "Humor",
+      "Party Game",
+      "Acting"
+    ],
+    "bggId": 1353,
+    "coverUrl": "covers/1353.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/1353",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Time's Up!",
+      "year": 1999,
+      "players": [
+        4,
+        18
+      ],
+      "time": [
+        90,
+        90
+      ],
+      "publisher": "R&R Games"
+    }
+  },
+  {
+    "id": "dixit",
+    "title": "Dixit",
+    "publisher": "Libellud",
+    "year": 2008,
+    "minPlayers": 3,
+    "maxPlayers": 8,
+    "playTimeMin": 30,
+    "playTimeMax": 30,
+    "categories": [
+      "Card Game",
+      "Humor",
+      "Party Game"
+    ],
+    "bggId": 39856,
+    "coverUrl": "covers/39856.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/39856",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Dixit",
+      "year": 2008,
+      "players": [
+        3,
+        8
+      ],
+      "time": [
+        30,
+        30
+      ],
+      "publisher": "Libellud"
+    }
+  },
+  {
+    "id": "caverna",
+    "title": "Caverna: The Cave Farmers",
+    "publisher": "Lookout Games",
+    "year": 2013,
+    "minPlayers": 1,
+    "maxPlayers": 7,
+    "playTimeMin": 30,
+    "playTimeMax": 210,
+    "categories": [
+      "Animals",
+      "Economic",
+      "Fantasy",
+      "Farming"
+    ],
+    "bggId": 102794,
+    "coverUrl": "covers/102794.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/102794",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Caverna: The Cave Farmers",
+      "year": 2013,
+      "players": [
+        1,
+        7
+      ],
+      "time": [
+        30,
+        210
+      ],
+      "publisher": "Lookout Games"
+    }
+  },
+  {
+    "id": "kingdom-builder",
+    "title": "Kingdom Builder",
+    "publisher": "Queen Games",
+    "year": 2011,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "playTimeMin": 45,
+    "playTimeMax": 45,
+    "categories": [
+      "Medieval",
+      "Territory Building"
+    ],
+    "bggId": 107529,
+    "coverUrl": "covers/107529.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/107529",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Kingdom Builder",
+      "year": 2011,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        45,
+        45
+      ],
+      "publisher": "Queen Games"
+    }
+  },
+  {
+    "id": "le-havre",
+    "title": "Le Havre",
+    "publisher": "Lookout Games",
+    "year": 2008,
+    "minPlayers": 1,
+    "maxPlayers": 5,
+    "playTimeMin": 30,
+    "playTimeMax": 150,
+    "categories": [
+      "City Building",
+      "Economic",
+      "Nautical"
+    ],
+    "bggId": 35677,
+    "coverUrl": "covers/35677.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/35677",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Le Havre",
+      "year": 2008,
+      "players": [
+        1,
+        5
+      ],
+      "time": [
+        30,
+        150
+      ],
+      "publisher": "Lookout Games"
+    }
+  },
+  {
+    "id": "lords-of-waterdeep",
+    "title": "Lords of Waterdeep",
+    "publisher": "Wizards of the Coast",
+    "year": 2012,
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "playTimeMin": 60,
+    "playTimeMax": 120,
+    "categories": [
+      "City Building",
+      "Fantasy",
+      "Adventure"
+    ],
+    "bggId": 110327,
+    "coverUrl": "covers/110327.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/110327",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Lords of Waterdeep",
+      "year": 2012,
+      "players": [
+        2,
+        5
+      ],
+      "time": [
+        60,
+        120
+      ],
+      "publisher": "Wizards of the Coast"
+    }
+  },
+  {
+    "id": "mage-knight",
+    "title": "Mage Knight",
+    "publisher": "WizKids",
+    "year": 2000,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "playTimeMin": 60,
+    "playTimeMax": 60,
+    "categories": [
+      "Fantasy",
+      "Miniatures",
+      "Wargame"
+    ],
+    "bggId": 864,
+    "coverUrl": "covers/864.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/864",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Mage Knight",
+      "year": 2000,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        60,
+        60
+      ],
+      "publisher": "Kadokawa Shoten, WizKids (I)"
+    }
+  },
+  {
+    "id": "descent-journeys-in-the-dark",
+    "title": "Descent: Journeys in the Dark",
+    "publisher": "Fantasy Flight Games",
+    "year": 2005,
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "playTimeMin": 120,
+    "playTimeMax": 240,
+    "categories": [
+      "Adventure",
+      "Exploration",
+      "Fantasy",
+      "Miniatures"
+    ],
+    "bggId": 17226,
+    "coverUrl": "covers/17226.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/17226",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Descent: Journeys in the Dark",
+      "year": 2005,
+      "players": [
+        2,
+        5
+      ],
+      "time": [
+        120,
+        240
+      ],
+      "publisher": "Fantasy Flight Games"
+    }
+  },
+  {
+    "id": "welcome-to-the-dungeon",
+    "title": "Welcome to the Dungeon",
+    "publisher": "Oink Games",
+    "year": 2013,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "playTimeMin": 30,
+    "playTimeMax": 30,
+    "categories": [
+      "Bluffing",
+      "Card Game",
+      "Fantasy",
+      "Fighting"
+    ],
+    "bggId": 150312,
+    "coverUrl": "covers/150312.jpg",
+    "bggUrl": "https://boardgamegeek.com/boardgame/150312",
+    "bggMetadata": {
+      "verifiedAt": "2026-12-30",
+      "title": "Welcome to the Dungeon",
+      "year": 2013,
+      "players": [
+        2,
+        4
+      ],
+      "time": [
+        30,
+        30
+      ],
+      "publisher": "IELLO, Oink Games"
     }
   }
 ];

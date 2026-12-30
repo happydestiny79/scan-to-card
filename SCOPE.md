@@ -11,9 +11,9 @@ A card-first shelf of board games. Photograph or select a box, confirm the title
 - Build folder: `projects/scan-to-card/` (`index.html`, `styles.css`, `app.js`, `catalog.seed.json`).
 
 ## Catalog
-- 50-game catalog. Every entry has a verified BGG ID and a locally downloaded cover image in `covers/<bggId>.<ext>`.
-- Metadata: a 2026-12-30 BGG page pass added `bggMetadata` (title, year, players, time, publisher) to all 50 entries; `year`, player counts, and play time use BGG values. `publisher` remains the catalog’s edition-specific publisher/distributor; `bggMetadata.publisher` is BGG’s primary. `editionNote` records the 18 entries where the catalog edition differs, and `bggTitle` records BGG’s title when it differs (Connect Four, Take 5).
-- Blade Runner: BGG has no playtime; the 20–30 min range remains an estimate in `dataNote`.
+- 70-game catalog (50 original + 20 added 2026-12-30). Every entry has a verified BGG ID and a locally downloaded cover image in `covers/<bggId>.<ext>`.
+- Metadata: a 2026-12-30 BGG page pass added `bggMetadata` (title, year, players, time, publisher) to all 70 entries; `year`, player counts, and play time use BGG values. `publisher` remains the catalog’s edition-specific publisher/distributor; `bggMetadata.publisher` is BGG’s primary. `editionNote` records the 18 entries where the catalog edition differs, and `bggTitle` records BGG’s title when it differs (Connect Four, Take 5).
+- All 70 entries have 2–4 categories; the four single-category entries were completed during the 70-game pass.
 - Cover art is copyrighted; include the BGG credit/link and do not imply BGG endorsement. No live API in the static app.
 - Later: BGG application token or licensed dataset for an API-backed sync.
 
@@ -43,10 +43,10 @@ A card-first shelf of board games. Photograph or select a box, confirm the title
 4. Mobile pass + smoke test.
 
 ## Build status — 2026-12-30
-Cover-art and photo-thumbnail pass is built and locally tested:
-- 50/50 catalog entries have a BGG ID and a real local cover file; all 50 cover URLs return 200.
-- 50/50 `bggMetadata` records from BGG pages; year/player/time use BGG values, with 18 edition notes and BGG titles for Connect Four/Take 5. Blade Runner has no BGG playtime.
-- Service worker v3: app shell precached and covers runtime-cached; offline reload keeps the shelf and cover after a first online load.
+Cover-art, metadata, catalog-expansion, and offline pass is built and tested:
+- 70/70 catalog entries have a BGG ID and a real local cover file; all 70 cover URLs return 200, and the 20 added titles include 7 Wonders Duel, Patchwork, Kingdomino, Sushi Go!, Spyfall, The Castles of Burgundy, Roll/Race for the Galaxy, Stone Age, Camel Up, Telestrations, Time's Up!, Dixit, Caverna, Kingdom Builder, Le Havre, Lords of Waterdeep, Mage Knight, Descent, and Welcome to the Dungeon.
+- 70/70 `bggMetadata` records from BGG pages; year/player/time use BGG values, with 18 edition notes and BGG titles for Connect Four/Take 5. All entries have 2–4 categories; the four former single-category entries were completed. Blade Runner has no BGG playtime.
+- Service worker v4 / asset `20261230b`: app shell precached and covers runtime-cached; offline reload keeps the shelf and cover after a first online load.
 - Blade Runner corrected to its actual BGG record: 2012, Warp Spawn Games; playtime marked as an estimate.
 - Scan flow stores a 480px JPEG thumbnail in IndexedDB when a photo is attached; changing/removing a photo works; removing a game or clearing the shelf deletes its photo key(s).
 - Shelf cards and dialogs show covers/thumbnails; export/import still round-trips game data only.

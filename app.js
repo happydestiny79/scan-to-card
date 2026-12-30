@@ -33,6 +33,7 @@
     shelfGrid: $('#shelfGrid'),
     shelfEmpty: $('#shelfEmpty'),
     shelfCount: $('#shelfCount'),
+    catalogCount: $('#catalogCount'),
     exportBtn: $('#exportBtn'),
     importInput: $('#importInput'),
     clearAll: $('#clearAll'),
@@ -286,6 +287,7 @@
   function renderShelf() {
     els.shelfGrid.innerHTML = state.shelf.map(cardMarkup).join('');
     els.shelfCount.textContent = String(state.shelf.length);
+    if (els.catalogCount) els.catalogCount.textContent = String(CATALOG.length);
     els.shelfEmpty.hidden = state.shelf.length > 0;
   }
 

@@ -18,7 +18,7 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 
 ## What works in slice one
 
-- 50-game catalog with title, publisher, year, players, time, and categories.
+- 70-game catalog (20 added 2026-12-30) with title, publisher, year, players, time, and categories.
 - Every entry has a verified BGG ID and a locally downloaded cover image.
 - Search by title, publisher, year, or category; select a game to add it.
 - Shelf grid, card details, note editing, remove, and clear shelf.
@@ -28,7 +28,7 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 - Export/import JSON for backing up or moving a shelf (game data only; photos stay local).
 - Responsive mobile layout; no build step.
 - PWA service worker: app shell and covers are cached for offline use after the first load.
-- Cache versions: `index.html` uses `?v=20261230a` on app assets and `sw.js` uses `scan-to-card-v3`; bump both together when deploying app/CSS changes.
+- Cache versions: `index.html` uses `?v=20261230b` on app assets and `sw.js` uses `scan-to-card-v4`; bump both together when deploying app/CSS changes.
 
 ## Catalog
 
@@ -46,9 +46,11 @@ with open('catalog.js', 'w', encoding='utf-8') as f:
 PY
 ```
 
-All 50 entries have a BGG ID and a cover downloaded from the live BGG page into `covers/<bggId>.<ext>`. Cover art is copyrighted; it is included for collection display with a BoardGameGeek credit/link, not as an endorsement by BGG.
+All 70 entries have a BGG ID and a cover downloaded from the live BGG page into `covers/<bggId>.<ext>`. Cover art is copyrighted; it is included for collection display with a BoardGameGeek credit/link, not as an endorsement by BGG.
 
-A BGG metadata pass was completed on 2026-12-30: every entry has a `bggMetadata` record from its BGG page (title, year, players, time, publisher). `year`, `minPlayers`/`maxPlayers`, and `playTimeMin`/`playTimeMax` use BGG values. `publisher` remains the catalog’s edition-specific publisher/distributor; `bggMetadata.publisher` is BGG’s primary publisher. `editionNote` records when the catalog edition differs from the BGG entry (18 entries), and `bggTitle` records BGG’s title when it differs (Connect Four, Take 5). Blade Runner has no BGG playtime; its 20–30 min remains an estimate in `dataNote`.
+The 20 titles added on 2026-12-30 are 7 Wonders Duel, Patchwork, Kingdomino, Sushi Go!, Spyfall, The Castles of Burgundy, Roll for the Galaxy, Race for the Galaxy, Stone Age, Camel Up, Telestrations, Time's Up!, Dixit, Caverna, Kingdom Builder, Le Havre, Lords of Waterdeep, Mage Knight, Descent: Journeys in the Dark, and Welcome to the Dungeon.
+
+A BGG metadata pass was completed on 2026-12-30: all 70 entries have a `bggMetadata` record from their BGG pages (title, year, players, time, publisher). `year`, `minPlayers`/`maxPlayers`, and `playTimeMin`/`playTimeMax` use BGG values. `publisher` remains the catalog’s edition-specific publisher/distributor; `bggMetadata.publisher` is BGG’s primary publisher. `editionNote` records when the catalog edition differs from the BGG entry (18 entries), and `bggTitle` records BGG’s title when it differs (Connect Four, Take 5). Blade Runner has no BGG playtime; its 20–30 min remains an estimate in `dataNote`.
 
 The catalog metadata is BGG-page verified for year, player counts, and play time; publisher is edition-specific. BoardGameGeek’s XML API requires an application token; this slice does not call it. Later: apply for a BGG token or use a licensed dataset for a full API-backed sync.
 

@@ -49,7 +49,7 @@
           <button id="addCard" class="btn btn-primary" type="button" disabled>Add to shelf</button>
         </div>
 
-        <p class="fineprint">50 games in the seed catalog. Shelf stays in this browser.</p>
+        <p class="fineprint">50 games · BGG cover art · shelf stays in this browser.</p>
       </div>
     </section>
 
@@ -64,12 +64,14 @@
         </div>
         <p id="shelfEmpty" class="empty">No games yet. Scan your first box or use <button type="button" class="linkbtn" data-goto="scan">Scan</button>.</p>
         <div id="shelfGrid" class="shelf-grid"></div>
+        <p class="fineprint">Photos stay in this browser. Export/import includes game data, not photos.</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <span id="status" role="status"></span>
+    <span class="credit">Cover art via <a href="https://boardgamegeek.com" target="_blank" rel="noopener">BoardGameGeek</a></span>
     <button id="clearAll" class="btn btn-small btn-ghost" type="button">Clear shelf</button>
   </footer>
 
@@ -77,6 +79,7 @@
     <div class="dialog-inner">
       <button id="dialogClose" class="dialog-close" type="button" aria-label="Close">×</button>
       <div id="dialogBody" class="dialog-body"></div>
+      <input id="dialogPhotoInput" type="file" accept="image/*" hidden>
     </div>
   </dialog>
 

@@ -3,11 +3,15 @@
 
   const CATALOG = window.CATALOG || [];
   const STORAGE_KEY = 'scanToCard.shelf.v1';
+  const PHOTO_DB = 'scanToCard.photos.v1';
+  const PHOTO_STORE = 'photos';
   const $ = (sel, root = document) => root.querySelector(sel);
 
   const state = {
     selectedId: null,
     previewUrl: null,
+    previewFile: null,
+    photoUrls: {},
     shelf: loadShelf(),
   };
 
@@ -36,6 +40,7 @@
     dialog: $('#cardDialog'),
     dialogBody: $('#dialogBody'),
     dialogClose: $('#dialogClose'),
+    dialogPhotoInput: $('#dialogPhotoInput'),
   };
 
   function loadShelf() {
@@ -54,6 +59,130 @@
     } catch {
       setStatus('Could not save to this browser’s storage.');
     }
+  }
+
+  let photoDBPromise = null;
+
+  function photoDB() {
+    if (photoDBPromise) return photoDBPromise;
+    photoDBPromise = new Promise((resolve, reject) => {
+      if (!('indexedDB' in window) || !window.indexedDB) {
+        reject(new Error('IndexedDB unavailable'));
+        return;
+      }
+      const request = window.indexedDB.open(PHOTO_DB, 1);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains(PHOTO_STORE)) db.createObjectStore(PHOTO_STORE);
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+      request.onblocked = () => reject(new Error('IndexedDB blocked'));
+    });
+    return photoDBPromise;
+  }
+
+  function idbGet(id) {
+    return photoDB().then((db) => new Promise((resolve, reject) => {
+      const request = db.transaction(PHOTO_STORE, 'readonly').objectStore(PHOTO_STORE).get(id);
+      request.onsuccess = () => resolve(request.result || null);
+      request.onerror = () => reject(request.error);
+    }));
+  }
+
+  function idbPut(id, blob) {
+    return photoDB().then((db) => new Promise((resolve, reject) => {
+      const request = db.transaction(PHOTO_STORE, 'readwrite').objectStore(PHOTO_STORE).put(blob, id);
+      request.onsuccess = () => resolve();
+      request.onerror = () => reject(request.error);
+    }));
+  }
+
+  function idbDelete(id) {
+    return photoDB().then((db) => new Promise((resolve, reject) => {
+      const request = db.transaction(PHOTO_STORE, 'readwrite').objectStore(PHOTO_STORE).delete(id);
+      request.onsuccess = () => resolve();
+      request.onerror = () => reject(request.error);
+    }));
+  }
+
+  function idbKeys() {
+    return photoDB().then((db) => new Promise((resolve, reject) => {
+      const request = db.transaction(PHOTO_STORE, 'readonly').objectStore(PHOTO_STORE).getAllKeys();
+      request.onsuccess = () => resolve(request.result || []);
+      request.onerror = () => reject(request.error);
+    }));
+  }
+
+  function clearPhotoUrls() {
+    Object.values(state.photoUrls).forEach((url) => URL.revokeObjectURL(url));
+    state.photoUrls = {};
+  }
+
+  async function loadPhotos() {
+    clearPhotoUrls();
+    if (!('indexedDB' in window) || !window.indexedDB) return;
+    try {
+      const shelfIds = new Set(state.shelf.map((entry) => entry.id));
+      const keys = (await idbKeys()).filter((id) => shelfIds.has(id));
+      await Promise.all(keys.map(async (id) => {
+        const blob = await idbGet(id);
+        if (blob) state.photoUrls[id] = URL.createObjectURL(blob);
+      }));
+    } catch {
+      // Photos are optional; the shelf still works with catalog covers.
+    }
+  }
+
+  async function savePhoto(id, blob) {
+    const oldUrl = state.photoUrls[id];
+    try {
+      await idbPut(id, blob);
+    } catch {
+      if (oldUrl) URL.revokeObjectURL(oldUrl);
+      state.photoUrls[id] = URL.createObjectURL(blob);
+      return;
+    }
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+    state.photoUrls[id] = URL.createObjectURL(blob);
+  }
+
+  async function deletePhoto(id) {
+    try {
+      await idbDelete(id);
+    } catch {
+      // Keep the in-memory state consistent even if IndexedDB is unavailable.
+    }
+    const url = state.photoUrls[id];
+    if (url) URL.revokeObjectURL(url);
+    delete state.photoUrls[id];
+  }
+
+  function makeThumbnail(file) {
+    return new Promise((resolve, reject) => {
+      const objectUrl = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        const maxSide = 480;
+        const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+        const width = Math.max(1, Math.round(image.naturalWidth * scale));
+        const height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext('2d').drawImage(image, 0, 0, width, height);
+        URL.revokeObjectURL(objectUrl);
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error('Thumbnail failed'));
+        }, 'image/jpeg', 0.72);
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('Image failed'));
+      };
+      image.src = objectUrl;
+    });
   }
 
   let statusTimer;
@@ -136,11 +265,13 @@
     }
 
     const [fg, bg] = palette(game.title);
+    const photoUrl = state.photoUrls[game.id] || game.coverUrl || null;
     return `
-      <article class="card" data-id="${escapeHtml(game.id)}" style="--card-fg:${fg}; --card-bg:${bg}">
+      <article class="card${photoUrl ? ' has-photo' : ''}" data-id="${escapeHtml(game.id)}" style="--card-fg:${fg}; --card-bg:${bg}">
         <button class="card-hit" type="button" aria-label="Open ${escapeHtml(game.title)}">
           <div class="card-art">
             <span class="card-initials" aria-hidden="true">${escapeHtml(initials(game.title))}</span>
+            ${photoUrl ? `<img class="card-photo" src="${escapeHtml(photoUrl)}" alt="" decoding="async">` : ''}
           </div>
           <div class="card-body">
             <h3>${escapeHtml(game.title)}</h3>
@@ -196,6 +327,7 @@
 
   function resetSelection() {
     revokePreview();
+    state.previewFile = null;
     state.selectedId = null;
     els.preview.hidden = true;
     els.preview.removeAttribute('src');
@@ -228,6 +360,7 @@
     }
 
     revokePreview();
+    state.previewFile = file;
     state.previewUrl = URL.createObjectURL(file);
     state.selectedId = null;
     els.preview.src = state.previewUrl;
@@ -246,7 +379,7 @@
     setStatus('Photo attached. Now confirm the title.');
   }
 
-  function addCard() {
+  async function addCard() {
     if (!state.selectedId) return;
     const game = gameById(state.selectedId);
     if (!game) return;
@@ -258,30 +391,52 @@
       return;
     }
 
+    const previewFile = state.previewFile;
     state.shelf.unshift({
       id: game.id,
       addedAt: new Date().toISOString(),
       note: '',
     });
     saveShelf();
+
+    if (previewFile) {
+      try {
+        const blob = await makeThumbnail(previewFile);
+        await savePhoto(game.id, blob);
+      } catch {
+        // The game is still added; it will use its catalog cover instead.
+      }
+    }
+
     renderShelf();
-    setStatus(`Added ${game.title}.`);
+    setStatus(previewFile ? `Added ${game.title} with a photo.` : `Added ${game.title}.`);
     resetSelection();
     switchView('shelf');
   }
 
-  function removeEntry(id) {
+  async function removePhoto(id) {
+    await deletePhoto(id);
+    renderShelf();
+    if (els.dialog.open) els.dialog.close();
+    setStatus('Photo removed.');
+  }
+
+  async function removeEntry(id) {
     state.shelf = state.shelf.filter((entry) => entry.id !== id);
     saveShelf();
+    await deletePhoto(id);
     renderShelf();
     if (els.dialog.open) els.dialog.close();
     setStatus('Removed from shelf.');
   }
 
+  let dialogId = null;
+
   function openDialog(id) {
     const game = gameById(id);
     const entry = state.shelf.find((item) => item.id === id);
     if (!game) {
+      dialogId = null;
       els.dialogBody.innerHTML = `
         <div class="dialog-head">
           <div><h2>Missing game</h2><p>This game is no longer in the catalog.</p></div>
@@ -298,9 +453,13 @@
 
     const [fg, bg] = palette(game.title);
     const entryNote = entry ? entry.note || '' : '';
+    const userPhotoUrl = state.photoUrls[game.id] || null;
+    const dialogImage = userPhotoUrl || game.coverUrl || null;
+    dialogId = id;
+    els.dialogPhotoInput.value = '';
     els.dialogBody.innerHTML = `
       <div class="dialog-head" style="--card-fg:${fg}; --card-bg:${bg}">
-        <div class="dialog-initials" aria-hidden="true">${escapeHtml(initials(game.title))}</div>
+        ${dialogImage ? `<img class="dialog-photo" src="${escapeHtml(dialogImage)}" alt="">` : `<div class="dialog-initials" aria-hidden="true">${escapeHtml(initials(game.title))}</div>`}
         <div>
           <h2>${escapeHtml(game.title)}</h2>
           <p>${escapeHtml(game.publisher)} · ${game.year}</p>
@@ -316,7 +475,10 @@
         <ul class="cats">${game.categories.map((category) => `<li>${escapeHtml(category)}</li>`).join('')}</ul>
         <label for="dialogNote">Note</label>
         <textarea id="dialogNote" rows="3" placeholder="Where it sits, who likes it, next play…">${escapeHtml(entryNote)}</textarea>
+        <p class="fineprint photo-note">Photo stays in this browser. Export/import includes game data, not photos.</p>
         <div class="dialog-actions">
+          <button class="btn btn-ghost btn-small" type="button" id="dialogPhoto">${userPhotoUrl ? 'Change photo' : 'Add photo'}</button>
+          ${userPhotoUrl ? '<button class="btn btn-ghost btn-small" type="button" id="dialogRemovePhoto">Remove photo</button>' : ''}
           <button class="btn btn-ghost" type="button" data-remove="${escapeHtml(game.id)}">Remove from shelf</button>
           <button class="btn btn-primary" type="button" id="dialogDone">Done</button>
         </div>
@@ -334,6 +496,13 @@
 
     const remove = $('[data-remove]', els.dialog);
     if (remove) remove.addEventListener('click', () => removeEntry(game.id));
+    const photoButton = $('#dialogPhoto', els.dialog);
+    if (photoButton) photoButton.addEventListener('click', () => {
+      els.dialogPhotoInput.value = '';
+      els.dialogPhotoInput.click();
+    });
+    const removePhotoButton = $('#dialogRemovePhoto', els.dialog);
+    if (removePhotoButton) removePhotoButton.addEventListener('click', () => removePhoto(game.id));
     $('#dialogDone', els.dialog).addEventListener('click', () => els.dialog.close());
   }
 
@@ -443,11 +612,13 @@
     els.addCard.addEventListener('click', addCard);
     els.exportBtn.addEventListener('click', exportShelf);
     els.importInput.addEventListener('change', () => importShelf(els.importInput.files && els.importInput.files[0]));
-    els.clearAll.addEventListener('click', () => {
+    els.clearAll.addEventListener('click', async () => {
       if (state.shelf.length === 0) return;
       if (window.confirm('Clear your whole shelf? This does not delete the catalog.')) {
+        const ids = state.shelf.map((entry) => entry.id);
         state.shelf = [];
         saveShelf();
+        await Promise.all(ids.map((id) => deletePhoto(id)));
         renderShelf();
         setStatus('Shelf cleared.');
       }
@@ -464,12 +635,38 @@
     });
 
     els.dialogClose.addEventListener('click', () => els.dialog.close());
+    els.dialog.addEventListener('close', () => { dialogId = null; });
+    els.dialogPhotoInput.addEventListener('change', async () => {
+      const file = els.dialogPhotoInput.files && els.dialogPhotoInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        setStatus('Choose an image file first.');
+        return;
+      }
+      try {
+        if (!dialogId) throw new Error('No open game');
+        const blob = await makeThumbnail(file);
+        await savePhoto(dialogId, blob);
+        renderShelf();
+        els.dialog.close();
+        setStatus('Photo added.');
+      } catch {
+        setStatus('Couldn’t read that image.');
+      } finally {
+        els.dialogPhotoInput.value = '';
+      }
+    });
     els.dialog.addEventListener('click', (event) => {
       if (event.target === els.dialog) els.dialog.close();
     });
   }
 
   bindEvents();
-  renderShelf();
-  switchView('scan');
+  loadPhotos().then(() => {
+    renderShelf();
+    switchView('scan');
+  }).catch(() => {
+    renderShelf();
+    switchView('scan');
+  });
 })();

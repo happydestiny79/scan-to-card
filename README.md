@@ -18,10 +18,12 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 
 ## What works in slice one
 
-- 50-game seed catalog with title, publisher, year, players, time, and categories.
+- 50-game catalog with title, publisher, year, players, time, and categories.
+- Every entry has a verified BGG ID and a locally downloaded cover image.
 - Search by title, publisher, year, or category; select a game to add it.
 - Shelf grid, card details, note editing, remove, and clear shelf.
-- Export/import JSON for backing up or moving a shelf.
+- Optional photo thumbnails, stored per browser in IndexedDB at up to 480px.
+- Export/import JSON for backing up or moving a shelf (game data only; photos stay local).
 - Responsive mobile layout; no build step.
 
 ## Catalog
@@ -35,17 +37,19 @@ with open('catalog.seed.json', encoding='utf-8') as f:
     data = json.load(f)
 with open('catalog.js', 'w', encoding='utf-8') as f:
     f.write('window.CATALOG = ')
-    json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+    json.dump(data, f, indent=2, ensure_ascii=False)
     f.write(';\n')
 PY
 ```
 
-The seed list is a starter, not authoritative. BoardGameGeek's XML API now requires an application token; this slice does not call it. Later: apply for a BGG token or use a licensed dataset, and add “Powered by BGG” if BGG data is used.
+All 50 entries have a BGG ID and a cover downloaded from the live BGG page into `covers/<bggId>.<ext>`. Cover art is copyrighted; it is included for collection display with a BoardGameGeek credit/link, not as an endorsement by BGG.
+
+The catalog metadata (publisher, year, player counts, times, categories) is seed data, not a full BGG metadata audit. The Blade Runner entry was corrected to its actual BGG record (2012, Warp Spawn Games), and its playtime is marked as an estimate in `dataNote` because BGG does not list one. BGG’s XML API requires an application token; this slice does not call it. Later: apply for a BGG token or use a licensed dataset for a full metadata pass.
 
 ## Limits
 
-- No automatic image recognition in slice one: the photo is a cue, and the user confirms the title.
-- Photos are not stored; only the selected game and note are saved.
+- No automatic image recognition: the photo is a cue, and the user confirms the title.
+- Photos are stored only in this browser’s IndexedDB; export/import includes game data, not photos.
 - No service worker/offline pass yet.
 - No accounts, payments, app stores, multiplayer, or user-created games.
 

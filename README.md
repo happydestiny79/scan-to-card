@@ -28,6 +28,7 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 - Export/import JSON for backing up or moving a shelf (game data only; photos stay local).
 - Responsive mobile layout; no build step.
 - PWA service worker: app shell and covers are cached for offline use after the first load.
+- Cache versions: `index.html` uses `?v=20261230a` on app assets and `sw.js` uses `scan-to-card-v3`; bump both together when deploying app/CSS changes.
 
 ## Catalog
 

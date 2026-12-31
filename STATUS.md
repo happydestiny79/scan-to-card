@@ -24,3 +24,6 @@ _Updated: 2026-12-31_
 
 ## Next
 - API-backed BGG sync; further catalog expansion; PWA store/install polish.
+
+## Overnight close — 2026-12-31
+- 07:17 EST — overnight merge loop completed with 0 merges / 0 held; no open PRs. App unchanged at `639fdf9`; live and offline behavior remain verified.

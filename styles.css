@@ -94,6 +94,30 @@ h1 {
   font-size: 0.82em;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.update-banner .btn {
+  background: var(--accent-ink);
+  color: var(--accent);
+}
+
 main {
   max-width: 1040px;
   margin: 0 auto;
@@ -424,6 +448,13 @@ main {
 
 .card-missing h3 { margin: 8px 0 4px; }
 .card-missing p { margin: 0 0 12px; }
+
+.net-status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.12);
+  font-size: 0.78rem;
+}
 
 .footer {
   max-width: 1040px;

@@ -1,19 +1,25 @@
-const CACHE = 'scan-to-card-v4';
+const CACHE = 'scan-to-card-v6';
 const SHELL = [
   './',
   './index.html',
-  './styles.css?v=20261230b',
-  './catalog.js?v=20261230b',
-  './app.js?v=20261230b',
+  './styles.css?v=20261230c',
+  './catalog.js?v=20261230c',
+  './app.js?v=20261230c',
   './manifest.webmanifest',
   './icon.svg',
+  './icons/icon-180.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => cache.addAll(SHELL))
-      .then(() => self.skipWaiting())
+      .then(() => {
+        // Activate immediately on first install; wait for updates so the page can offer a refresh.
+        if (!self.registration.active) self.skipWaiting();
+      })
   );
 });
 
@@ -23,6 +29,10 @@ self.addEventListener('activate', (event) => {
       .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (event) => {

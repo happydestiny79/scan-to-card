@@ -43,10 +43,11 @@ A card-first shelf of board games. Photograph or select a box, confirm the title
 4. Mobile pass + smoke test.
 
 ## Build status — 2026-12-30
-Cover-art, metadata, catalog-expansion, and offline pass is built and tested:
+Cover-art, metadata, catalog-expansion, PWA, and offline pass is built and tested:
 - 70/70 catalog entries have a BGG ID and a real local cover file; all 70 cover URLs return 200, and the 20 added titles include 7 Wonders Duel, Patchwork, Kingdomino, Sushi Go!, Spyfall, The Castles of Burgundy, Roll/Race for the Galaxy, Stone Age, Camel Up, Telestrations, Time's Up!, Dixit, Caverna, Kingdom Builder, Le Havre, Lords of Waterdeep, Mage Knight, Descent, and Welcome to the Dungeon.
 - 70/70 `bggMetadata` records from BGG pages; year/player/time use BGG values, with 18 edition notes and BGG titles for Connect Four/Take 5. All entries have 2–4 categories; the four former single-category entries were completed. Blade Runner has no BGG playtime.
-- Service worker v4 / asset `20261230b`: app shell precached and covers runtime-cached; offline reload keeps the shelf and cover after a first online load.
+- PWA polish: install prompt, update banner with Refresh (tested v5→v6), offline indicator, 180/192/512 PNG icons plus SVG, and manifest metadata. Offline reload keeps a 1-card shelf with a 246px cover and the 70-game catalog; online restore hides the offline badge.
+- Service worker v6 / asset `20261230c`: app shell precached and covers runtime-cached; updates wait and offer Refresh instead of skipping the page.
 - Blade Runner corrected to its actual BGG record: 2012, Warp Spawn Games; playtime marked as an estimate.
 - Scan flow stores a 480px JPEG thumbnail in IndexedDB when a photo is attached; changing/removing a photo works; removing a game or clearing the shelf deletes its photo key(s).
 - Shelf cards and dialogs show covers/thumbnails; export/import still round-trips game data only.
@@ -56,4 +57,4 @@ Cover-art, metadata, catalog-expansion, and offline pass is built and tested:
 ## Build status — 2026-12-29
 Slice one was built and smoke-tested with the original 50-game seed catalog.
 
-Known limits: manual title confirm only; metadata is BGG-page verified for year, player counts, and play time, while publisher is edition-specific and 18 entries carry edition notes; the service worker is app-shell/offline-cache only and needs a first online load, with no background sync or notifications; photos are local-only and excluded from export/import.
+Known limits: manual title confirm only; metadata is BGG-page verified for year, player counts, and play time, while publisher is edition-specific and 18 entries carry edition notes; the service worker is app-shell/offline-cache only and needs a first online load, with no background sync or notifications; install prompts depend on browser support and iPhone uses Share → Add to Home Screen; a new version shows a Refresh banner while the new worker waits; photos are local-only and excluded from export/import.

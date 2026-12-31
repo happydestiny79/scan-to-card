@@ -672,4 +672,95 @@
     renderShelf();
     switchView('scan');
   });
+
+  // PWA: install prompt, update banner, and offline indicator.
+  const installBtn = $('#installBtn');
+  const refreshBtn = $('#refreshBtn');
+  const updateBanner = $('#updateBanner');
+  const netStatus = $('#netStatus');
+  let deferredPrompt = null;
+  let swRegistration = null;
+  let reloadForUpdate = false;
+
+  function updateNetStatus() {
+    if (netStatus) netStatus.hidden = navigator.onLine;
+  }
+
+  window.addEventListener('online', updateNetStatus);
+  window.addEventListener('offline', updateNetStatus);
+  updateNetStatus();
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (installBtn) installBtn.hidden = false;
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) {
+        setStatus('Use your browser’s menu to install this app.');
+        return;
+      }
+      try {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+      } catch {
+        // Ignore a cancelled or dismissed prompt.
+      }
+      deferredPrompt = null;
+      installBtn.hidden = true;
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      if (installBtn) installBtn.hidden = true;
+      setStatus('App installed.');
+    });
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', async () => {
+      try {
+        swRegistration = await navigator.serviceWorker.register('./sw.js');
+      } catch {
+        return;
+      }
+
+      swRegistration.addEventListener('updatefound', () => {
+        const installing = swRegistration.installing;
+        if (!installing) return;
+        installing.addEventListener('statechange', () => {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller && updateBanner) {
+            updateBanner.hidden = false;
+          }
+        });
+      });
+
+      const checkForUpdate = () => swRegistration?.update().catch(() => {});
+      setInterval(checkForUpdate, 60 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkForUpdate();
+      });
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloadForUpdate) {
+          reloadForUpdate = false;
+          window.location.reload();
+        }
+      });
+    });
+  }
+
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', () => {
+      if (!swRegistration?.waiting) {
+        window.location.reload();
+        return;
+      }
+      reloadForUpdate = true;
+      swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+      setTimeout(() => {
+        if (reloadForUpdate) window.location.reload();
+      }, 1500);
+    });
+  }
 })();

@@ -20,7 +20,7 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 
 - 70-game catalog (20 added 2026-12-30) with title, publisher, year, players, time, and categories.
 - Every entry has a verified BGG ID and a locally downloaded cover image.
-- Search by title, publisher, year, or category; select a game to add it.
+- Search by title, publisher, year, category, player count, play time, or BGG ID; select a game to add it.
 - Shelf grid, card details, note editing, remove, and clear shelf.
 - Optional photo thumbnails, stored per browser in IndexedDB at up to 480px.
 - BGG metadata pass: year, player counts, and play time from each game’s BGG page, with edition notes where the catalog edition differs.

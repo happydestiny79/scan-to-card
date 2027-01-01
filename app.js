@@ -329,6 +329,15 @@
         String(game.year),
         ...(game.categories || []),
         game.playersNote || '',
+        playerText(game),
+        timeText(game),
+        `${game.minPlayers} player${game.minPlayers === 1 ? '' : 's'}`,
+        `${game.maxPlayers} player${game.maxPlayers === 1 ? '' : 's'}`,
+        `${game.playTimeMin} min`,
+        `${game.playTimeMax} min`,
+        `BGG ${game.bggId}`,
+        String(game.bggId),
+        game.bggMetadata?.title || '',
       ].join(' ').toLowerCase();
       return haystack.includes(normalized);
     }).slice(0, 8);

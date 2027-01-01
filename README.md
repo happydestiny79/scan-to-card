@@ -31,6 +31,7 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 - Cache versions: `index.html` uses `?v=20261231a` on app assets and `sw.js` uses `scan-to-card-v7`; bump both together when deploying app/CSS changes.
 - CI: `ci` runs `node --check` on the app/service worker and `scripts/validate-catalog.mjs` on every PR/push; the validator enforces 70 entries, unique IDs, 2–4 canonical categories, BGG URLs, and local cover files.
 - Catalog category labels are normalized to 61 canonical terms (no lowercase or hyphen duplicates); all 70 entries still have 2–4 categories.
+- Search is a keyboard-accessible combobox: ArrowUp/Down move through results, Enter selects, and Escape closes the list; results expose combobox/listbox/option roles.
 
 ## Catalog
 

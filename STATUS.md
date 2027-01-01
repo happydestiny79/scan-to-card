@@ -29,4 +29,4 @@ _Updated: 2026-12-31_
 - 07:17 EST — overnight merge loop completed with 0 merges / 0 held; no open PRs. App was at `639fdf9` before the playtest slices below.
 
 ## Playtest slices — 2026-12-31
-- Slice 1 — catalog categories normalized (89 values; 74 → 61 labels) and CI gate added (`ci` + `scripts/validate-catalog.mjs`). Cache bumped to `20261231a` / `scan-to-card-v7`. Pictionary's `2281.png` is BGG's official 246×85 banner, not a placeholder; Jenga's `2452.jpg` is the narrow 132×300 box image. PR: pending.
+- Slice 1 — catalog categories normalized (89 values; 74 → 61 labels) and CI gate added (`ci` + `scripts/validate-catalog.mjs`). Cache bumped to `20261231a` / `scan-to-card-v7`. Pictionary's `2281.png` is BGG's official 246×85 banner, not a placeholder; Jenga's `2452.jpg` is the narrow 132×300 box image. PR #1.

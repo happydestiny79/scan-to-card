@@ -16,6 +16,7 @@ _Updated: 2026-12-31_
 - Service worker `scan-to-card-v7` / assets `20261231a`; update flow tested v5→v6, offline card/cover/70-game catalog verified.
 - Local/live smoke: add, reload persistence, duplicate, note, remove, clear, export/import, photo add/replace/remove, and offline reload.
 - Search: keyboard-accessible combobox with ArrowUp/Down/Enter/Escape and ARIA combobox/listbox/option roles; mobile 390×844 no horizontal overflow.
+- Search: also indexes player counts, play time, and BGG ID (e.g. “2 players”, “45 min”, “BGG 13”).
 - Import: merges new games, updates notes for existing games, counts skipped/unknown entries, and rejects wrong-app or malformed files; empty re-imports report no changes.
 - Dialog: removing a game asks for confirmation and warns that its saved photo will be deleted; the dialog is labeled by its heading.
 - CI: `ci` workflow runs syntax checks and `scripts/validate-catalog.mjs` on every PR/push; the validator enforces 70 entries, unique IDs, 2–4 canonical categories, BGG URLs, and local cover files. GitHub Pages builds the app.
@@ -37,3 +38,4 @@ _Updated: 2026-12-31_
 - Slice 2 — search is a keyboard-accessible combobox (ArrowUp/Down, Enter, Escape) with ARIA combobox/listbox/option roles and active-option highlighting; mobile 390×844 stays 390px wide with results open; Catan/Wingspan/Pictionary smoke. PR #2, merged as `bc7c41894068dbf5db294dbe76a3ba62e5b115ee`; CI `validate` passed (run 53090645228).
 - Slice 3 — import merges new games and updates notes for existing games, counts skipped/unknown entries, and rejects wrong-app or malformed files; empty re-imports report “Already on shelf. No changes.” PR #3, merged as `9e46585616303a2c81b8a4bc554f3e622550a0fc`; CI `validate` passed (run 53090895805).
 - Slice 4 — the details dialog is labeled by its heading, and removing a game asks for confirmation with a warning that its saved photo will be deleted. PR #4, merged as `b24ac74d04cfbd426674bf71d41fc9365933a1ff`; CI `validate` passed (run 53098791159).
+- Slice 5 — search also indexes player counts, play time, and BGG ID, with the placeholder and docs updated; verified “2 players”, “45 min”, “BGG 13”, and a Catan regression. PR: pending.

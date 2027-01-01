@@ -28,7 +28,9 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 - Export/import JSON for backing up or moving a shelf (game data only; photos stay local).
 - Responsive mobile layout; no build step.
 - PWA: install prompt on supported browsers, update banner with Refresh, offline indicator, 180/192/512 PNG icons plus the SVG, and manifest metadata; app shell and covers are cached for offline use after the first load. On iPhone, use Share → Add to Home Screen.
-- Cache versions: `index.html` uses `?v=20261230c` on app assets and `sw.js` uses `scan-to-card-v6`; bump both together when deploying app/CSS changes.
+- Cache versions: `index.html` uses `?v=20261231a` on app assets and `sw.js` uses `scan-to-card-v7`; bump both together when deploying app/CSS changes.
+- CI: `ci` runs `node --check` on the app/service worker and `scripts/validate-catalog.mjs` on every PR/push; the validator enforces 70 entries, unique IDs, 2–4 canonical categories, BGG URLs, and local cover files.
+- Catalog category labels are normalized to 61 canonical terms (no lowercase or hyphen duplicates); all 70 entries still have 2–4 categories.
 
 ## Catalog
 

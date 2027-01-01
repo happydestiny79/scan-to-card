@@ -9,8 +9,8 @@
     "playTimeMin": 60,
     "playTimeMax": 120,
     "categories": [
-      "strategy",
-      "trading"
+      "Strategy",
+      "Trading"
     ],
     "bggId": 13,
     "coverUrl": "covers/13.png",
@@ -40,8 +40,8 @@
     "playTimeMin": 30,
     "playTimeMax": 60,
     "categories": [
-      "route-building",
-      "strategy"
+      "Route Building",
+      "Strategy"
     ],
     "bggId": 9209,
     "coverUrl": "covers/9209.jpg",
@@ -103,8 +103,8 @@
     "playTimeMin": 15,
     "playTimeMax": 15,
     "categories": [
-      "party",
-      "word"
+      "Party Game",
+      "Word Game"
     ],
     "playersNote": "teams",
     "bggId": 178900,
@@ -135,8 +135,8 @@
     "playTimeMin": 30,
     "playTimeMax": 45,
     "categories": [
-      "abstract",
-      "tile-laying"
+      "Abstract Strategy",
+      "Tile Layering"
     ],
     "bggId": 230802,
     "coverUrl": "covers/230802.png",
@@ -166,8 +166,8 @@
     "playTimeMin": 30,
     "playTimeMax": 30,
     "categories": [
-      "engine-building",
-      "economic"
+      "Engine Building",
+      "Economic"
     ],
     "bggId": 148228,
     "coverUrl": "covers/148228.png",
@@ -197,8 +197,8 @@
     "playTimeMin": 40,
     "playTimeMax": 70,
     "categories": [
-      "engine-building",
-      "theme"
+      "Engine Building",
+      "Theme"
     ],
     "bggId": 266192,
     "coverUrl": "covers/266192.jpg",
@@ -228,8 +228,8 @@
     "playTimeMin": 30,
     "playTimeMax": 45,
     "categories": [
-      "tile-laying",
-      "area-placement"
+      "Tile Layering",
+      "Area Placement"
     ],
     "bggId": 822,
     "coverUrl": "covers/822.jpg",
@@ -260,8 +260,8 @@
     "playTimeMin": 30,
     "playTimeMax": 30,
     "categories": [
-      "card-drafting",
-      "civilization"
+      "Card Drafting",
+      "Civilization"
     ],
     "bggId": 68448,
     "coverUrl": "covers/68448.jpg",
@@ -323,8 +323,8 @@
     "playTimeMin": 60,
     "playTimeMax": 180,
     "categories": [
-      "economic",
-      "strategy"
+      "Economic",
+      "Strategy"
     ],
     "bggId": 1406,
     "coverUrl": "covers/1406.jpg",
@@ -354,8 +354,8 @@
     "playTimeMin": 120,
     "playTimeMax": 120,
     "categories": [
-      "strategy",
-      "wargame"
+      "Strategy",
+      "Wargame"
     ],
     "bggId": 181,
     "coverUrl": "covers/181.jpg",
@@ -386,8 +386,8 @@
     "playTimeMin": 90,
     "playTimeMax": 90,
     "categories": [
-      "word",
-      "strategy"
+      "Word Game",
+      "Strategy"
     ],
     "bggId": 320,
     "coverUrl": "covers/320.jpg",
@@ -417,8 +417,8 @@
     "playTimeMin": 30,
     "playTimeMax": 30,
     "categories": [
-      "shedding",
-      "party"
+      "Shedding",
+      "Party Game"
     ],
     "bggId": 2223,
     "coverUrl": "covers/2223.jpg",
@@ -448,8 +448,8 @@
     "playTimeMin": 10,
     "playTimeMax": 10,
     "categories": [
-      "abstract",
-      "strategy"
+      "Abstract Strategy",
+      "Strategy"
     ],
     "bggId": 2719,
     "coverUrl": "covers/2719.jpg",
@@ -514,8 +514,8 @@
     "playTimeMin": 10,
     "playTimeMax": 10,
     "categories": [
-      "party",
-      "dexterity"
+      "Party Game",
+      "Dexterity"
     ],
     "playersNote": "spinner required",
     "bggId": 5894,
@@ -546,8 +546,8 @@
     "playTimeMin": 15,
     "playTimeMax": 15,
     "categories": [
-      "dexterity",
-      "party"
+      "Dexterity",
+      "Party Game"
     ],
     "bggId": 33292,
     "coverUrl": "covers/33292.jpg",
@@ -609,8 +609,8 @@
     "playTimeMin": 30,
     "playTimeMax": 30,
     "categories": [
-      "strategy",
-      "deduction"
+      "Strategy",
+      "Deduction"
     ],
     "bggId": 2425,
     "coverUrl": "covers/2425.png",
@@ -641,8 +641,8 @@
     "playTimeMin": 45,
     "playTimeMax": 45,
     "categories": [
-      "strategy",
-      "hidden-info"
+      "Strategy",
+      "Hidden Info"
     ],
     "bggId": 1917,
     "coverUrl": "covers/1917.jpg",
@@ -673,8 +673,8 @@
     "playTimeMin": 60,
     "playTimeMax": 60,
     "categories": [
-      "semi-cooperative",
-      "adventure"
+      "Semi-Cooperative",
+      "Adventure"
     ],
     "bggId": 10547,
     "coverUrl": "covers/10547.png",
@@ -704,8 +704,8 @@
     "playTimeMin": 60,
     "playTimeMax": 120,
     "categories": [
-      "cooperative",
-      "dungeon-crawler"
+      "Co-operative Game",
+      "Dungeon Crawler"
     ],
     "bggId": 174430,
     "coverUrl": "covers/174430.jpg",
@@ -735,8 +735,8 @@
     "playTimeMin": 90,
     "playTimeMax": 120,
     "categories": [
-      "cooperative",
-      "strategy"
+      "Co-operative Game",
+      "Strategy"
     ],
     "bggId": 162886,
     "coverUrl": "covers/162886.jpg",
@@ -766,9 +766,9 @@
     "playTimeMin": 20,
     "playTimeMax": 30,
     "categories": [
-      "card-game",
-      "bluffing",
-      "deduction"
+      "Card Game",
+      "Bluffing",
+      "Deduction"
     ],
     "bggId": 228289,
     "coverUrl": "covers/228289.jpg",
@@ -796,8 +796,8 @@
     "playTimeMin": 90,
     "playTimeMax": 150,
     "categories": [
-      "engine-building",
-      "zoology"
+      "Engine Building",
+      "Zoology"
     ],
     "bggId": 342942,
     "coverUrl": "covers/342942.jpg",
@@ -827,8 +827,8 @@
     "playTimeMin": 120,
     "playTimeMax": 120,
     "categories": [
-      "engine-building",
-      "strategy"
+      "Engine Building",
+      "Strategy"
     ],
     "bggId": 167791,
     "coverUrl": "covers/167791.jpg",
@@ -858,8 +858,8 @@
     "playTimeMin": 115,
     "playTimeMax": 115,
     "categories": [
-      "area-control",
-      "strategy"
+      "Area Control",
+      "Strategy"
     ],
     "bggId": 169786,
     "coverUrl": "covers/169786.jpg",
@@ -889,8 +889,8 @@
     "playTimeMin": 100,
     "playTimeMax": 100,
     "categories": [
-      "economic",
-      "strategy"
+      "Economic",
+      "Strategy"
     ],
     "bggId": 124361,
     "coverUrl": "covers/124361.jpg",
@@ -920,8 +920,8 @@
     "playTimeMin": 90,
     "playTimeMax": 150,
     "categories": [
-      "economic",
-      "worker-placement"
+      "Economic",
+      "Worker Placement"
     ],
     "bggId": 3076,
     "coverUrl": "covers/3076.jpg",
@@ -951,8 +951,8 @@
     "playTimeMin": 30,
     "playTimeMax": 150,
     "categories": [
-      "worker-placement",
-      "farming"
+      "Worker Placement",
+      "Farming"
     ],
     "bggId": 31260,
     "coverUrl": "covers/31260.jpg",
@@ -983,8 +983,8 @@
     "playTimeMin": 90,
     "playTimeMax": 90,
     "categories": [
-      "worker-placement",
-      "economic"
+      "Worker Placement",
+      "Economic"
     ],
     "bggId": 128621,
     "coverUrl": "covers/128621.jpg",
@@ -1014,8 +1014,8 @@
     "playTimeMin": 60,
     "playTimeMax": 120,
     "categories": [
-      "economic",
-      "network-building"
+      "Economic",
+      "Network Building"
     ],
     "bggId": 224517,
     "coverUrl": "covers/224517.jpg",
@@ -1045,8 +1045,8 @@
     "playTimeMin": 40,
     "playTimeMax": 80,
     "categories": [
-      "worker-placement",
-      "theme"
+      "Worker Placement",
+      "Theme"
     ],
     "bggId": 199792,
     "coverUrl": "covers/199792.png",
@@ -1076,8 +1076,8 @@
     "playTimeMin": 30,
     "playTimeMax": 60,
     "categories": [
-      "cooperative",
-      "tower-defense"
+      "Co-operative Game",
+      "Tower Defense"
     ],
     "bggId": 43443,
     "coverUrl": "covers/43443.jpg",
@@ -1108,8 +1108,8 @@
     "playTimeMin": 30,
     "playTimeMax": 30,
     "categories": [
-      "social-deduction",
-      "party"
+      "Social Deduction",
+      "Party Game"
     ],
     "bggId": 128882,
     "coverUrl": "covers/128882.jpg",
@@ -1140,8 +1140,8 @@
     "playTimeMin": 42,
     "playTimeMax": 42,
     "categories": [
-      "cooperative",
-      "deduction"
+      "Co-operative Game",
+      "Deduction"
     ],
     "bggId": 181304,
     "coverUrl": "covers/181304.jpg",
@@ -1171,8 +1171,8 @@
     "playTimeMin": 20,
     "playTimeMax": 20,
     "categories": [
-      "social-deduction",
-      "party"
+      "Social Deduction",
+      "Party Game"
     ],
     "bggId": 156129,
     "coverUrl": "covers/156129.jpg",
@@ -1203,8 +1203,8 @@
     "playTimeMin": 20,
     "playTimeMax": 60,
     "categories": [
-      "party",
-      "word"
+      "Party Game",
+      "Word Game"
     ],
     "bggId": 254640,
     "coverUrl": "covers/254640.png",
@@ -1235,8 +1235,8 @@
     "playTimeMin": 30,
     "playTimeMax": 45,
     "categories": [
-      "party",
-      "communication"
+      "Party Game",
+      "Communication"
     ],
     "bggId": 262543,
     "coverUrl": "covers/262543.png",
@@ -1267,8 +1267,8 @@
     "playTimeMin": 25,
     "playTimeMax": 25,
     "categories": [
-      "cooperative",
-      "deduction"
+      "Co-operative Game",
+      "Deduction"
     ],
     "bggId": 98778,
     "coverUrl": "covers/98778.jpg",
@@ -1298,8 +1298,8 @@
     "playTimeMin": 20,
     "playTimeMax": 20,
     "categories": [
-      "push-your-luck",
-      "card-game"
+      "Push Your Luck",
+      "Card Game"
     ],
     "bggId": 12942,
     "coverUrl": "covers/12942.png",
@@ -1330,8 +1330,8 @@
     "playTimeMin": 45,
     "playTimeMax": 45,
     "categories": [
-      "push-your-luck",
-      "card-game"
+      "Push Your Luck",
+      "Card Game"
     ],
     "bggId": 432,
     "coverUrl": "covers/432.jpg",
@@ -1363,8 +1363,8 @@
     "playTimeMin": 15,
     "playTimeMax": 15,
     "categories": [
-      "bluffing",
-      "social-deduction"
+      "Bluffing",
+      "Social Deduction"
     ],
     "bggId": 131357,
     "coverUrl": "covers/131357.jpg",
@@ -1394,8 +1394,8 @@
     "playTimeMin": 20,
     "playTimeMax": 20,
     "categories": [
-      "shedding",
-      "deduction"
+      "Shedding",
+      "Deduction"
     ],
     "bggId": 129622,
     "coverUrl": "covers/129622.jpg",
@@ -1425,8 +1425,8 @@
     "playTimeMin": 30,
     "playTimeMax": 30,
     "categories": [
-      "auction",
-      "economic"
+      "Auction",
+      "Economic"
     ],
     "bggId": 172,
     "coverUrl": "covers/172.jpg",
@@ -1457,8 +1457,8 @@
     "playTimeMin": 45,
     "playTimeMax": 45,
     "categories": [
-      "trading",
-      "card-game"
+      "Trading",
+      "Card Game"
     ],
     "bggId": 11,
     "coverUrl": "covers/11.png",
@@ -1489,8 +1489,8 @@
     "playTimeMin": 20,
     "playTimeMax": 20,
     "categories": [
-      "bingo",
-      "strategy"
+      "Bingo",
+      "Strategy"
     ],
     "bggId": 128,
     "coverUrl": "covers/128.jpg",
@@ -1521,8 +1521,8 @@
     "playTimeMin": 15,
     "playTimeMax": 15,
     "categories": [
-      "roll-write",
-      "family"
+      "Roll and Write",
+      "Family"
     ],
     "bggId": 131260,
     "coverUrl": "covers/131260.jpg",
@@ -1552,8 +1552,8 @@
     "playTimeMin": 90,
     "playTimeMax": 90,
     "categories": [
-      "party",
-      "drawing"
+      "Party Game",
+      "Drawing"
     ],
     "playersNote": "teams",
     "bggId": 2281,
@@ -1908,7 +1908,7 @@
     "categories": [
       "Humor",
       "Party Game",
-      "Real-time"
+      "Real-Time"
     ],
     "bggId": 46213,
     "coverUrl": "covers/46213.jpg",

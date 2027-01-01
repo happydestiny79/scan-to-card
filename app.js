@@ -468,9 +468,10 @@
     const entry = state.shelf.find((item) => item.id === id);
     if (!game) {
       dialogId = null;
+      els.dialog.setAttribute('aria-labelledby', 'dialogTitle');
       els.dialogBody.innerHTML = `
         <div class="dialog-head">
-          <div><h2>Missing game</h2><p>This game is no longer in the catalog.</p></div>
+          <div><h2 id="dialogTitle">Missing game</h2><p>This game is no longer in the catalog.</p></div>
         </div>
         <div class="dialog-body">
           <div class="dialog-actions">
@@ -492,7 +493,7 @@
       <div class="dialog-head" style="--card-fg:${fg}; --card-bg:${bg}">
         ${dialogImage ? `<img class="dialog-photo" src="${escapeHtml(dialogImage)}" alt="">` : `<div class="dialog-initials" aria-hidden="true">${escapeHtml(initials(game.title))}</div>`}
         <div>
-          <h2>${escapeHtml(game.title)}</h2>
+          <h2 id="dialogTitle">${escapeHtml(game.title)}</h2>
           <p>${escapeHtml(game.publisher)} · ${game.year}</p>
         </div>
       </div>
@@ -516,6 +517,7 @@
         </div>
       </div>`;
 
+    els.dialog.setAttribute('aria-labelledby', 'dialogTitle');
     els.dialog.showModal();
 
     const note = $('#dialogNote', els.dialog);
@@ -527,7 +529,11 @@
     }
 
     const remove = $('[data-remove]', els.dialog);
-    if (remove) remove.addEventListener('click', () => removeEntry(game.id));
+    if (remove) remove.addEventListener('click', () => {
+      if (window.confirm(`Remove ${game.title} from your shelf? This also deletes its saved photo.`)) {
+        removeEntry(game.id);
+      }
+    });
     const photoButton = $('#dialogPhoto', els.dialog);
     if (photoButton) photoButton.addEventListener('click', () => {
       els.dialogPhotoInput.value = '';

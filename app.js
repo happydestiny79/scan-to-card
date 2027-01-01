@@ -19,6 +19,7 @@
   const els = {
     viewScan: $('#view-scan'),
     viewShelf: $('#view-shelf'),
+    viewCatalog: $('#view-catalog'),
     tabs: Array.from(document.querySelectorAll('[data-view]')),
     dropzone: $('#dropzone'),
     photoInput: $('#photoInput'),
@@ -29,6 +30,13 @@
     searchResults: $('#searchResults'),
     searchEmpty: $('#searchEmpty'),
     browseCatalog: $('#browseCatalog'),
+    browseAll: $('#browseAll'),
+    catalogBack: $('#catalogBack'),
+    catalogSearch: $('#catalogSearch'),
+    catalogPlayers: $('#catalogPlayers'),
+    catalogGrid: $('#catalogGrid'),
+    catalogEmpty: $('#catalogEmpty'),
+    catalogSummary: $('#catalogSummary'),
     clearPhoto: $('#clearPhoto'),
     addCard: $('#addCard'),
     shelfGrid: $('#shelfGrid'),
@@ -315,6 +323,25 @@
     options[next].scrollIntoView({ block: 'nearest' });
   }
 
+  function gameSearchText(game) {
+    return [
+      game.title,
+      game.publisher,
+      String(game.year),
+      ...(game.categories || []),
+      game.playersNote || '',
+      playerText(game),
+      timeText(game),
+      `${game.minPlayers} player${game.minPlayers === 1 ? '' : 's'}`,
+      `${game.maxPlayers} player${game.maxPlayers === 1 ? '' : 's'}`,
+      `${game.playTimeMin} min`,
+      `${game.playTimeMax} min`,
+      `BGG ${game.bggId}`,
+      String(game.bggId),
+      game.bggMetadata?.title || '',
+    ].join(' ').toLowerCase();
+  }
+
   function renderResults(query) {
     const normalized = query.trim().toLowerCase();
     if (!normalized) {
@@ -322,25 +349,7 @@
       return;
     }
 
-    const matches = CATALOG.filter((game) => {
-      const haystack = [
-        game.title,
-        game.publisher,
-        String(game.year),
-        ...(game.categories || []),
-        game.playersNote || '',
-        playerText(game),
-        timeText(game),
-        `${game.minPlayers} player${game.minPlayers === 1 ? '' : 's'}`,
-        `${game.maxPlayers} player${game.maxPlayers === 1 ? '' : 's'}`,
-        `${game.playTimeMin} min`,
-        `${game.playTimeMax} min`,
-        `BGG ${game.bggId}`,
-        String(game.bggId),
-        game.bggMetadata?.title || '',
-      ].join(' ').toLowerCase();
-      return haystack.includes(normalized);
-    }).slice(0, 8);
+    const matches = CATALOG.filter((game) => gameSearchText(game).includes(normalized)).slice(0, 8);
 
     if (matches.length === 0) {
       collapseResults();
@@ -357,6 +366,54 @@
     els.gameSearch.setAttribute('aria-expanded', 'true');
     els.gameSearch.removeAttribute('aria-activedescendant');
     els.searchEmpty.hidden = true;
+  }
+
+  function playerFilterMatches(game, value) {
+    if (value === 'all') return true;
+    if (value === '1') return game.minPlayers === 1;
+    if (value === '2') return game.minPlayers <= 2 && game.maxPlayers >= 2;
+    if (value === '3-4') return game.minPlayers <= 4 && game.maxPlayers >= 3;
+    if (value === '5') return game.minPlayers >= 5;
+    return true;
+  }
+
+  function renderCatalog() {
+    const query = els.catalogSearch.value.trim().toLowerCase();
+    const players = els.catalogPlayers.value;
+    const matches = CATALOG.filter((game) => (
+      (!query || gameSearchText(game).includes(query))
+      && playerFilterMatches(game, players)
+    ));
+
+    els.catalogGrid.innerHTML = matches.map((game) => {
+      const [fg, bg] = palette(game.title);
+      const onShelf = state.shelf.some((entry) => entry.id === game.id);
+      return `
+        <button class="catalog-card${onShelf ? ' is-added' : ''}" type="button" data-add="${escapeHtml(game.id)}" style="--card-fg:${fg};--card-bg:${bg}">
+          <span class="catalog-title">${escapeHtml(game.title)}</span>
+          <span class="catalog-meta">${escapeHtml(game.publisher)} · ${game.year}</span>
+          <span class="catalog-meta">${escapeHtml(playerText(game))} · ${escapeHtml(timeText(game))}</span>
+          <span class="catalog-cats">${game.categories.map((category) => `<span>${escapeHtml(category)}</span>`).join('')}</span>
+          ${onShelf ? '<span class="catalog-added">On shelf</span>' : ''}
+        </button>`;
+    }).join('');
+    els.catalogEmpty.hidden = matches.length > 0;
+    els.catalogSummary.textContent = `Showing ${matches.length} of ${CATALOG.length} games.`;
+  }
+
+  function addFromCatalog(id) {
+    const game = gameById(id);
+    if (!game) return;
+    if (state.shelf.some((entry) => entry.id === game.id)) {
+      setStatus(`${game.title} is already on your shelf.`);
+      renderCatalog();
+      return;
+    }
+    state.shelf.unshift({ id: game.id, addedAt: new Date().toISOString(), note: '' });
+    saveShelf();
+    renderShelf();
+    renderCatalog();
+    setStatus(`Added ${game.title}. ${state.shelf.length} on your shelf.`);
   }
 
   function revokePreview() {
@@ -555,10 +612,14 @@
 
   function switchView(name) {
     const showScan = name === 'scan';
+    const showShelf = name === 'shelf';
+    const showCatalog = name === 'catalog';
     els.viewScan.hidden = !showScan;
-    els.viewShelf.hidden = showScan;
+    els.viewShelf.hidden = !showShelf;
+    els.viewCatalog.hidden = !showCatalog;
     els.tabs.forEach((tab) => tab.classList.toggle('is-active', tab.dataset.view === name));
-    if (!showScan) renderShelf();
+    if (showShelf) renderShelf();
+    if (showCatalog) renderCatalog();
   }
 
   function exportShelf() {
@@ -656,6 +717,19 @@
       else collapseResults();
       els.gameSearch.focus();
       setStatus('Search the catalog, then confirm a title.');
+    });
+
+    els.browseAll.addEventListener('click', () => {
+      switchView('catalog');
+      els.catalogSearch.focus();
+    });
+
+    els.catalogBack.addEventListener('click', () => switchView('scan'));
+    els.catalogSearch.addEventListener('input', renderCatalog);
+    els.catalogPlayers.addEventListener('change', renderCatalog);
+    els.catalogGrid.addEventListener('click', (event) => {
+      const add = event.target.closest('[data-add]');
+      if (add) addFromCatalog(add.dataset.add);
     });
 
     els.gameSearch.addEventListener('input', () => renderResults(els.gameSearch.value));

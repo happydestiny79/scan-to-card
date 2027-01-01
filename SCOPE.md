@@ -65,3 +65,4 @@ Known limits: manual title confirm only; metadata is BGG-page verified for year,
 - Slice 3 — import now merges new games and updates notes for existing games, counts skipped/unknown entries, and rejects wrong-app or malformed files; empty re-imports report “Already on shelf. No changes.”
 - Slice 4 — the details dialog is labeled by its heading, and removing a game asks for confirmation with a warning that its saved photo will be deleted.
 - Slice 5 — search also indexes player counts, play time, and BGG ID, with the placeholder and docs updated; verified “2 players”, “45 min”, “BGG 13”, and a Catan regression.
+- Slice 6 — added a “Browse all 70” catalog view with a searchable grid, 1/2/3–4/5+ player filters, “On shelf” state, and add-without-photo; verified 70 cards, filters, add/duplicate, back navigation, and 390×844 layout.

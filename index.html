@@ -57,6 +57,7 @@
 
         <div class="actions">
           <button id="browseCatalog" class="btn btn-ghost" type="button">No photo? Search the catalog</button>
+          <button id="browseAll" class="btn btn-ghost" type="button">Browse all 70</button>
           <button id="clearPhoto" class="btn btn-ghost" type="button" hidden>Clear</button>
           <button id="addCard" class="btn btn-primary" type="button" disabled>Add to shelf</button>
         </div>
@@ -77,6 +78,31 @@
         <p id="shelfEmpty" class="empty">No games yet. Scan your first box or use <button type="button" class="linkbtn" data-goto="scan">Scan</button>.</p>
         <div id="shelfGrid" class="shelf-grid"></div>
         <p class="fineprint">Photos stay in this browser. Export/import includes game data, not photos.</p>
+      </div>
+    </section>
+
+    <section id="view-catalog" class="view" aria-labelledby="catalogTitle" hidden>
+      <div class="panel">
+        <div class="shelf-head">
+          <h2 id="catalogTitle">Catalog</h2>
+          <button id="catalogBack" class="btn btn-ghost" type="button">Back to scan</button>
+        </div>
+        <div class="catalog-toolbar">
+          <label for="catalogSearch">Find a game</label>
+          <input id="catalogSearch" type="search" autocomplete="off" placeholder="Title, publisher, category, players, time, or BGG ID">
+          <label for="catalogPlayers">Players</label>
+          <select id="catalogPlayers">
+            <option value="all">Any</option>
+            <option value="1">1 player</option>
+            <option value="2">2 players</option>
+            <option value="3-4">3–4 players</option>
+            <option value="5">5+ players</option>
+          </select>
+        </div>
+        <p id="catalogSummary" class="fineprint"></p>
+        <p id="catalogEmpty" class="empty" hidden>No games match those filters.</p>
+        <div id="catalogGrid" class="catalog-grid"></div>
+        <p class="fineprint">Click a game to add it to your shelf. Photos stay local.</p>
       </div>
     </section>
   </main>

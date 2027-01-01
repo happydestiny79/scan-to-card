@@ -34,6 +34,7 @@
     catalogBack: $('#catalogBack'),
     catalogSearch: $('#catalogSearch'),
     catalogPlayers: $('#catalogPlayers'),
+    catalogClear: $('#catalogClear'),
     catalogGrid: $('#catalogGrid'),
     catalogEmpty: $('#catalogEmpty'),
     catalogSummary: $('#catalogSummary'),
@@ -421,6 +422,7 @@
     }).join('');
     els.catalogEmpty.hidden = matches.length > 0;
     els.catalogSummary.textContent = `Showing ${matches.length} of ${CATALOG.length} games.`;
+    els.catalogClear.hidden = !query && players === 'all';
   }
 
   function addFromCatalog(id) {
@@ -749,6 +751,12 @@
     els.catalogBack.addEventListener('click', () => switchView('scan'));
     els.catalogSearch.addEventListener('input', renderCatalog);
     els.catalogPlayers.addEventListener('change', renderCatalog);
+    els.catalogClear.addEventListener('click', () => {
+      els.catalogSearch.value = '';
+      els.catalogPlayers.value = 'all';
+      renderCatalog();
+      els.catalogSearch.focus();
+    });
     els.catalogGrid.addEventListener('click', (event) => {
       const add = event.target.closest('[data-add]');
       if (add) addFromCatalog(add.dataset.add);

@@ -10,6 +10,7 @@ _Updated: 2026-12-31_
 - Camera/file → preview → search/manual confirm → persistent card with a note → shelf; tap for details/note; remove/clear.
 - 70-game catalog with BGG IDs, local cover art, metadata, and edition notes; photo thumbnails in IndexedDB; export/import includes game data only (photos stay local).
 - Photo thumbnails use createImageBitmap with EXIF from-image orientation (fallback); an EXIF-rotated 600×200 test stored 160×480, and a normal 800×600 stored 480×360.
+- Current build: service worker v9 / asset 20261231c (catalog clear filters); offline/update flow unchanged.
 - PWA: install prompt, update banner/Refresh, offline badge, 180/192/512 icons, and offline app-shell/covers after the first load.
 
 ## Build/test status
@@ -19,6 +20,7 @@ _Updated: 2026-12-31_
 - Search: keyboard-accessible combobox with ArrowUp/Down/Enter/Escape and ARIA combobox/listbox/option roles; mobile 390×844 no horizontal overflow.
 - Search: also indexes player counts, play time, and BGG ID (e.g. “2 players”, “45 min”, “BGG 13”).
 - Catalog browser: “Browse all 70” opens a searchable grid with 1/2/3–4/5+ player filters, an “On shelf” state, and add-without-photo; mobile 390×844 stays 390px wide.
+- Catalog clear filters: a Clear filters button appears only when the search or player filter is active; it restores all 70 cards and is mobile-safe at 390×844.
 - Import: merges new games, updates notes for existing games, counts skipped/unknown entries, and rejects wrong-app or malformed files; empty re-imports report no changes.
 - Dialog: removing a game asks for confirmation and warns that its saved photo will be deleted; the dialog is labeled by its heading.
 - CI: `ci` workflow runs syntax checks and `scripts/validate-catalog.mjs` on every PR/push; the validator enforces 70 entries, unique IDs, 2–4 canonical categories, BGG URLs, and local cover files. GitHub Pages builds the app.
@@ -43,3 +45,4 @@ _Updated: 2026-12-31_
 - Slice 5 — search also indexes player counts, play time, and BGG ID, with the placeholder and docs updated; verified “2 players”, “45 min”, “BGG 13”, and a Catan regression. PR #5, merged as `f5fa5d0633104723fb6ae2fe3f4f8df816d6ef70`; CI `validate` passed (run 53099042179).
 - Slice 6 — added a “Browse all 70” catalog view with a searchable grid, 1/2/3–4/5+ player filters, “On shelf” state, and add-without-photo; verified 70 cards, filters, add/duplicate, back navigation, and 390×844 layout. PR #6, merged as `a856a428b7f5a7561dd1bfa319893b7d476c1bc6`; CI `validate` passed (run 53099589214).
 - Slice 7 — photo thumbnails now honor EXIF orientation via createImageBitmap (with fallback); cache bumped to v8 / 20261231b; rotated 600×200 stored 160×480 and normal 800×600 stored 480×360. PR #7, merged as `285485ce534be5134817b3d0829bd9a98eb40409`; CI `validate` passed (run 53100042644).
+- Slice 8 — added a Clear filters button that appears only when the search or player filter is active; it restores all 70 cards and is mobile-safe at 390×844. Verified no-results/empty, 5+ filter, Catan add after clear, and no horizontal overflow. Cache bumped to v9 / 20261231c. PR #8.

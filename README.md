@@ -21,7 +21,7 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 - 70-game catalog (20 added 2026-12-30) with title, publisher, year, players, time, and categories.
 - Every entry has a verified BGG ID and a locally downloaded cover image.
 - Search by title, publisher, year, category, player count, play time, or BGG ID; select a game to add it.
-- Browse all 70: a searchable, filterable catalog grid; click a game to add it, with player-count filters and an “On shelf” state.
+- Browse all 70: a searchable, filterable catalog grid; click a game to add it, with player-count filters, an “On shelf” state, and a Clear filters button.
 - Shelf grid, card details, note editing, remove, and clear shelf.
 - Optional photo thumbnails, stored per browser in IndexedDB at up to 480px.
 - Thumbnails use `createImageBitmap` with EXIF `from-image` orientation (fallback), so rotated phone photos stay upright.
@@ -31,7 +31,7 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 - Export/import JSON for backing up or moving a shelf (game data only; photos stay local). Import adds new games, updates notes for existing games, counts skipped/unknown entries, and rejects wrong-app or malformed files.
 - Responsive mobile layout; no build step.
 - PWA: install prompt on supported browsers, update banner with Refresh, offline indicator, 180/192/512 PNG icons plus the SVG, and manifest metadata; app shell and covers are cached for offline use after the first load. On iPhone, use Share → Add to Home Screen.
-- Cache versions: `index.html` uses `?v=20261231b` on app assets and `sw.js` uses `scan-to-card-v8`; bump both together when deploying app/CSS changes.
+- Cache versions: `index.html` uses `?v=20261231c` on app assets and `sw.js` uses `scan-to-card-v9`; bump both together when deploying app/CSS changes.
 - CI: `ci` runs `node --check` on the app/service worker and `scripts/validate-catalog.mjs` on every PR/push; the validator enforces 70 entries, unique IDs, 2–4 canonical categories, BGG URLs, and local cover files.
 - Catalog category labels are normalized to 61 canonical terms (no lowercase or hyphen duplicates); all 70 entries still have 2–4 categories.
 - Search is a keyboard-accessible combobox: ArrowUp/Down move through results, Enter selects, and Escape closes the list; results expose combobox/listbox/option roles.

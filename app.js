@@ -570,23 +570,43 @@
     try {
       const text = await file.text();
       const data = JSON.parse(text);
+      if (data && !Array.isArray(data) && data.app && data.app !== 'scan-to-card') {
+        throw new Error('Wrong app');
+      }
       const incoming = Array.isArray(data) ? data : data.games;
       if (!Array.isArray(incoming)) throw new Error('Missing games array');
 
       let added = 0;
+      let updated = 0;
+      let skipped = 0;
       incoming.forEach((entry) => {
-        if (!entry || !entry.id || !gameById(entry.id)) return;
-        if (state.shelf.some((item) => item.id === entry.id)) return;
+        if (!entry || typeof entry.id !== 'string' || !gameById(entry.id)) {
+          skipped += 1;
+          return;
+        }
+        const note = typeof entry.note === 'string' ? entry.note : '';
+        const existing = state.shelf.find((item) => item.id === entry.id);
+        if (existing) {
+          if (note && existing.note !== note) {
+            existing.note = note;
+            updated += 1;
+          }
+          return;
+        }
         state.shelf.push({
           id: entry.id,
           addedAt: entry.addedAt || new Date().toISOString(),
-          note: entry.note || '',
+          note,
         });
         added += 1;
       });
       saveShelf();
       renderShelf();
-      setStatus(`Imported. ${added} new game${added === 1 ? '' : 's'}.`);
+      const changes = [];
+      if (added) changes.push(`${added} new`);
+      if (updated) changes.push(`${updated} note${updated === 1 ? '' : 's'} updated`);
+      if (skipped) changes.push(`${skipped} skipped`);
+      setStatus(changes.length ? `Imported. ${changes.join(', ')}.` : 'Already on shelf. No changes.');
     } catch {
       setStatus('That file isn’t a valid shelf export.');
     } finally {

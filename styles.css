@@ -253,7 +253,8 @@ main {
 }
 
 .result:hover,
-.result:focus-visible {
+.result[aria-selected="true"],
+.result.is-active {
   background: #fffaf0;
   border-color: var(--line);
   outline: none;

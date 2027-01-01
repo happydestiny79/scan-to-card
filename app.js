@@ -13,6 +13,7 @@
     previewFile: null,
     photoUrls: {},
     shelf: loadShelf(),
+    activeIndex: -1,
   };
 
   const els = {
@@ -291,11 +292,33 @@
     els.shelfEmpty.hidden = state.shelf.length > 0;
   }
 
+  function collapseResults() {
+    state.activeIndex = -1;
+    els.searchResults.innerHTML = '';
+    els.searchEmpty.hidden = true;
+    els.gameSearch.setAttribute('aria-expanded', 'false');
+    els.gameSearch.removeAttribute('aria-activedescendant');
+  }
+
+  function setActiveResult(index) {
+    const options = Array.from(els.searchResults.querySelectorAll('.result'));
+    if (!options.length) return;
+    const next = Math.max(0, Math.min(index, options.length - 1));
+    state.activeIndex = next;
+    options.forEach((option, optionIndex) => {
+      const active = optionIndex === next;
+      option.setAttribute('aria-selected', String(active));
+      option.classList.toggle('is-active', active);
+    });
+    els.gameSearch.setAttribute('aria-expanded', 'true');
+    els.gameSearch.setAttribute('aria-activedescendant', options[next].id);
+    options[next].scrollIntoView({ block: 'nearest' });
+  }
+
   function renderResults(query) {
     const normalized = query.trim().toLowerCase();
     if (!normalized) {
-      els.searchResults.innerHTML = '';
-      els.searchEmpty.hidden = true;
+      collapseResults();
       return;
     }
 
@@ -310,14 +333,21 @@
       return haystack.includes(normalized);
     }).slice(0, 8);
 
-    els.searchResults.innerHTML = matches.map((game) => `
-      <li>
-        <button class="result" type="button" data-id="${escapeHtml(game.id)}">
-          <span class="result-title">${escapeHtml(game.title)}</span>
-          <span class="result-meta">${escapeHtml(game.publisher)} · ${game.year} · ${escapeHtml(playerText(game))}</span>
-        </button>
+    if (matches.length === 0) {
+      collapseResults();
+      els.searchEmpty.hidden = false;
+      return;
+    }
+
+    els.searchResults.innerHTML = matches.map((game, index) => `
+      <li class="result" id="search-result-${index}" role="option" aria-selected="false" data-id="${escapeHtml(game.id)}">
+        <span class="result-title">${escapeHtml(game.title)}</span>
+        <span class="result-meta">${escapeHtml(game.publisher)} · ${game.year} · ${escapeHtml(playerText(game))}</span>
       </li>`).join('');
-    els.searchEmpty.hidden = matches.length > 0;
+    state.activeIndex = -1;
+    els.gameSearch.setAttribute('aria-expanded', 'true');
+    els.gameSearch.removeAttribute('aria-activedescendant');
+    els.searchEmpty.hidden = true;
   }
 
   function revokePreview() {
@@ -338,8 +368,7 @@
     els.dropzoneText.hidden = false;
     els.identifyPanel.hidden = true;
     els.gameSearch.value = '';
-    els.searchResults.innerHTML = '';
-    els.searchEmpty.hidden = true;
+    collapseResults();
     els.clearPhoto.hidden = true;
     els.addCard.disabled = true;
   }
@@ -350,7 +379,7 @@
     state.selectedId = id;
     els.gameSearch.value = game.title;
     els.addCard.disabled = false;
-    renderResults(game.title);
+    collapseResults();
     setStatus(`Selected ${game.title}.`);
   }
 
@@ -588,16 +617,35 @@
 
     els.browseCatalog.addEventListener('click', () => {
       els.identifyPanel.hidden = false;
+      if (els.gameSearch.value.trim()) renderResults(els.gameSearch.value);
+      else collapseResults();
       els.gameSearch.focus();
       setStatus('Search the catalog, then confirm a title.');
     });
 
     els.gameSearch.addEventListener('input', () => renderResults(els.gameSearch.value));
     els.gameSearch.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') {
+      const options = Array.from(els.searchResults.querySelectorAll('.result'));
+      if (event.key === 'ArrowDown') {
         event.preventDefault();
-        const first = els.searchResults.querySelector('.result');
-        if (first) selectGame(first.dataset.id);
+        if (!options.length) return;
+        setActiveResult(state.activeIndex < 0 ? 0 : state.activeIndex + 1);
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!options.length) return;
+        setActiveResult(state.activeIndex <= 0 ? 0 : state.activeIndex - 1);
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (state.activeIndex >= 0 && options[state.activeIndex]) {
+          selectGame(options[state.activeIndex].dataset.id);
+        } else if (options.length === 1) {
+          selectGame(options[0].dataset.id);
+        } else if (options.length > 1) {
+          setStatus('Use the arrow keys to choose a result.');
+        }
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        collapseResults();
       }
     });
 

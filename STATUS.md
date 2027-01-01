@@ -32,4 +32,4 @@ _Updated: 2026-12-31_
 ## Playtest slices — 2026-12-31
 - Slice 1 — catalog categories normalized (89 values; 74 → 61 labels) and CI gate added (`ci` + `scripts/validate-catalog.mjs`). Cache bumped to `20261231a` / `scan-to-card-v7`. Pictionary's `2281.png` is BGG's official 246×85 banner, not a placeholder; Jenga's `2452.jpg` is the narrow 132×300 box image. PR #1, merged as `17b58de706798b964c9115ed610c52c86393d47b`; CI `validate` passed (run 53090127487).
 
-- Slice 2 — search is a keyboard-accessible combobox (ArrowUp/Down, Enter, Escape) with ARIA combobox/listbox/option roles and active-option highlighting; mobile 390×844 stays 390px wide with results open; Catan/Wingspan/Pictionary smoke. PR #2.
+- Slice 2 — search is a keyboard-accessible combobox (ArrowUp/Down, Enter, Escape) with ARIA combobox/listbox/option roles and active-option highlighting; mobile 390×844 stays 390px wide with results open; Catan/Wingspan/Pictionary smoke. PR #2, merged as `bc7c41894068dbf5db294dbe76a3ba62e5b115ee`; CI `validate` passed (run 53090645228).

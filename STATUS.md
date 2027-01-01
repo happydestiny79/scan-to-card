@@ -16,6 +16,7 @@ _Updated: 2026-12-31_
 - Service worker `scan-to-card-v7` / assets `20261231a`; update flow tested v5→v6, offline card/cover/70-game catalog verified.
 - Local/live smoke: add, reload persistence, duplicate, note, remove, clear, export/import, photo add/replace/remove, and offline reload.
 - Search: keyboard-accessible combobox with ArrowUp/Down/Enter/Escape and ARIA combobox/listbox/option roles; mobile 390×844 no horizontal overflow.
+- Import: merges new games, updates notes for existing games, counts skipped/unknown entries, and rejects wrong-app or malformed files; empty re-imports report no changes.
 - CI: `ci` workflow runs syntax checks and `scripts/validate-catalog.mjs` on every PR/push; the validator enforces 70 entries, unique IDs, 2–4 canonical categories, BGG URLs, and local cover files. GitHub Pages builds the app.
 
 ## Known limits
@@ -33,3 +34,4 @@ _Updated: 2026-12-31_
 - Slice 1 — catalog categories normalized (89 values; 74 → 61 labels) and CI gate added (`ci` + `scripts/validate-catalog.mjs`). Cache bumped to `20261231a` / `scan-to-card-v7`. Pictionary's `2281.png` is BGG's official 246×85 banner, not a placeholder; Jenga's `2452.jpg` is the narrow 132×300 box image. PR #1, merged as `17b58de706798b964c9115ed610c52c86393d47b`; CI `validate` passed (run 53090127487).
 
 - Slice 2 — search is a keyboard-accessible combobox (ArrowUp/Down, Enter, Escape) with ARIA combobox/listbox/option roles and active-option highlighting; mobile 390×844 stays 390px wide with results open; Catan/Wingspan/Pictionary smoke. PR #2, merged as `bc7c41894068dbf5db294dbe76a3ba62e5b115ee`; CI `validate` passed (run 53090645228).
+- Slice 3 — import merges new games and updates notes for existing games, counts skipped/unknown entries, and rejects wrong-app or malformed files; empty re-imports report “Already on shelf. No changes.” PR #3.

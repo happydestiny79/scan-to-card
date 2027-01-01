@@ -62,3 +62,4 @@ Known limits: manual title confirm only; metadata is BGG-page verified for year,
 ## Playtest readiness — 2026-12-31
 - Slice 1 — catalog labels normalized (89 values; 74 → 61) and CI gate added (`ci` + `scripts/validate-catalog.mjs`). Cache bumped to `20261231a` / `scan-to-card-v7`. Pictionary's `2281.png` is BGG's official 246×85 banner, not a placeholder; Jenga's `2452.jpg` is the narrow 132×300 box image.
 - Slice 2 — search is a keyboard-accessible combobox (ArrowUp/Down, Enter, Escape) with ARIA combobox/listbox/option roles and active-option highlighting; mobile 390×844 stays 390px wide with results open; Catan/Wingspan/Pictionary smoke.
+- Slice 3 — import now merges new games and updates notes for existing games, counts skipped/unknown entries, and rejects wrong-app or malformed files; empty re-imports report “Already on shelf. No changes.”

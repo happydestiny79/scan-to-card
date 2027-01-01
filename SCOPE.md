@@ -47,7 +47,7 @@ Cover-art, metadata, catalog-expansion, PWA, and offline pass is built and teste
 - 70/70 catalog entries have a BGG ID and a real local cover file; all 70 cover URLs return 200, and the 20 added titles include 7 Wonders Duel, Patchwork, Kingdomino, Sushi Go!, Spyfall, The Castles of Burgundy, Roll/Race for the Galaxy, Stone Age, Camel Up, Telestrations, Time's Up!, Dixit, Caverna, Kingdom Builder, Le Havre, Lords of Waterdeep, Mage Knight, Descent, and Welcome to the Dungeon.
 - 70/70 `bggMetadata` records from BGG pages; year/player/time use BGG values, with 18 edition notes and BGG titles for Connect Four/Take 5. All entries have 2–4 categories; the four former single-category entries were completed. Blade Runner has no BGG playtime.
 - PWA polish: install prompt, update banner with Refresh (tested v5→v6), offline indicator, 180/192/512 PNG icons plus SVG, and manifest metadata. Offline reload keeps a 1-card shelf with a 246px cover and the 70-game catalog; online restore hides the offline badge.
-- Service worker v8 / asset `20261231b`: app shell precached and covers runtime-cached; updates wait and offer Refresh instead of skipping the page.
+- Service worker v9 / asset `20261231c`: app shell precached and covers runtime-cached; updates wait and offer Refresh instead of skipping the page.
 - Blade Runner corrected to its actual BGG record: 2012, Warp Spawn Games; playtime marked as an estimate.
 - Scan flow stores a 480px JPEG thumbnail in IndexedDB when a photo is attached; changing/removing a photo works; removing a game or clearing the shelf deletes its photo key(s).
 - EXIF-aware thumbnails: `createImageBitmap(file, { imageOrientation: 'from-image' })` with a fallback; an EXIF-rotated 600×200 test stored 160×480, and a normal 800×600 test stored 480×360.
@@ -67,3 +67,4 @@ Known limits: manual title confirm only; metadata is BGG-page verified for year,
 - Slice 4 — the details dialog is labeled by its heading, and removing a game asks for confirmation with a warning that its saved photo will be deleted.
 - Slice 5 — search also indexes player counts, play time, and BGG ID, with the placeholder and docs updated; verified “2 players”, “45 min”, “BGG 13”, and a Catan regression.
 - Slice 6 — added a “Browse all 70” catalog view with a searchable grid, 1/2/3–4/5+ player filters, “On shelf” state, and add-without-photo; verified 70 cards, filters, add/duplicate, back navigation, and 390×844 layout.
+- Slice 8 — added a Clear filters button that appears only when the search or player filter is active; it restores all 70 cards and is mobile-safe at 390×844. Verified no-results/empty, 5+ filter, Catan add after clear, and no horizontal overflow.

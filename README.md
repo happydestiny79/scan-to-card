@@ -25,6 +25,7 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 - Optional photo thumbnails, stored per browser in IndexedDB at up to 480px.
 - BGG metadata pass: year, player counts, and play time from each game’s BGG page, with edition notes where the catalog edition differs.
 - The details dialog shows the edition note when the catalog edition differs from the BGG entry.
+- Removing a game from its details dialog asks for confirmation and warns that its saved photo will be deleted.
 - Export/import JSON for backing up or moving a shelf (game data only; photos stay local). Import adds new games, updates notes for existing games, counts skipped/unknown entries, and rejects wrong-app or malformed files.
 - Responsive mobile layout; no build step.
 - PWA: install prompt on supported browsers, update banner with Refresh, offline indicator, 180/192/512 PNG icons plus the SVG, and manifest metadata; app shell and covers are cached for offline use after the first load. On iPhone, use Share → Add to Home Screen.

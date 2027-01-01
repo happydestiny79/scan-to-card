@@ -168,31 +168,53 @@
     delete state.photoUrls[id];
   }
 
-  function makeThumbnail(file) {
-    return new Promise((resolve, reject) => {
-      const objectUrl = URL.createObjectURL(file);
-      const image = new Image();
-      image.onload = () => {
-        const maxSide = 480;
-        const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
-        const width = Math.max(1, Math.round(image.naturalWidth * scale));
-        const height = Math.max(1, Math.round(image.naturalHeight * scale));
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        canvas.getContext('2d').drawImage(image, 0, 0, width, height);
-        URL.revokeObjectURL(objectUrl);
+  async function makeThumbnail(file) {
+    const maxSide = 480;
+    let source;
+    let release = null;
+
+    if ('createImageBitmap' in window) {
+      try {
+        source = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      } catch {
+        source = await createImageBitmap(file);
+      }
+      release = () => source.close?.();
+    } else {
+      source = await new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+          URL.revokeObjectURL(objectUrl);
+          resolve(image);
+        };
+        image.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('Image failed'));
+        };
+        image.src = objectUrl;
+      });
+    }
+
+    try {
+      const naturalWidth = source.width || source.naturalWidth;
+      const naturalHeight = source.height || source.naturalHeight;
+      const scale = Math.min(1, maxSide / Math.max(naturalWidth, naturalHeight));
+      const width = Math.max(1, Math.round(naturalWidth * scale));
+      const height = Math.max(1, Math.round(naturalHeight * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      canvas.getContext('2d').drawImage(source, 0, 0, width, height);
+      return new Promise((resolve, reject) => {
         canvas.toBlob((blob) => {
           if (blob) resolve(blob);
           else reject(new Error('Thumbnail failed'));
         }, 'image/jpeg', 0.72);
-      };
-      image.onerror = () => {
-        URL.revokeObjectURL(objectUrl);
-        reject(new Error('Image failed'));
-      };
-      image.src = objectUrl;
-    });
+      });
+    } finally {
+      if (release) release();
+    }
   }
 
   let statusTimer;

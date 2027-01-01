@@ -1,10 +1,10 @@
-const CACHE = 'scan-to-card-v7';
+const CACHE = 'scan-to-card-v8';
 const SHELL = [
   './',
   './index.html',
-  './styles.css?v=20261231a',
-  './catalog.js?v=20261231a',
-  './app.js?v=20261231a',
+  './styles.css?v=20261231b',
+  './catalog.js?v=20261231b',
+  './app.js?v=20261231b',
   './manifest.webmanifest',
   './icon.svg',
   './icons/icon-180.png',

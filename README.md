@@ -24,13 +24,14 @@ Use **No photo? Search the catalog** or photograph a box, then confirm the title
 - Browse all 70: a searchable, filterable catalog grid; click a game to add it, with player-count filters and an “On shelf” state.
 - Shelf grid, card details, note editing, remove, and clear shelf.
 - Optional photo thumbnails, stored per browser in IndexedDB at up to 480px.
+- Thumbnails use `createImageBitmap` with EXIF `from-image` orientation (fallback), so rotated phone photos stay upright.
 - BGG metadata pass: year, player counts, and play time from each game’s BGG page, with edition notes where the catalog edition differs.
 - The details dialog shows the edition note when the catalog edition differs from the BGG entry.
 - Removing a game from its details dialog asks for confirmation and warns that its saved photo will be deleted.
 - Export/import JSON for backing up or moving a shelf (game data only; photos stay local). Import adds new games, updates notes for existing games, counts skipped/unknown entries, and rejects wrong-app or malformed files.
 - Responsive mobile layout; no build step.
 - PWA: install prompt on supported browsers, update banner with Refresh, offline indicator, 180/192/512 PNG icons plus the SVG, and manifest metadata; app shell and covers are cached for offline use after the first load. On iPhone, use Share → Add to Home Screen.
-- Cache versions: `index.html` uses `?v=20261231a` on app assets and `sw.js` uses `scan-to-card-v7`; bump both together when deploying app/CSS changes.
+- Cache versions: `index.html` uses `?v=20261231b` on app assets and `sw.js` uses `scan-to-card-v8`; bump both together when deploying app/CSS changes.
 - CI: `ci` runs `node --check` on the app/service worker and `scripts/validate-catalog.mjs` on every PR/push; the validator enforces 70 entries, unique IDs, 2–4 canonical categories, BGG URLs, and local cover files.
 - Catalog category labels are normalized to 61 canonical terms (no lowercase or hyphen duplicates); all 70 entries still have 2–4 categories.
 - Search is a keyboard-accessible combobox: ArrowUp/Down move through results, Enter selects, and Escape closes the list; results expose combobox/listbox/option roles.

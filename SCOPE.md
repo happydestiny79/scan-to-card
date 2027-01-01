@@ -47,9 +47,10 @@ Cover-art, metadata, catalog-expansion, PWA, and offline pass is built and teste
 - 70/70 catalog entries have a BGG ID and a real local cover file; all 70 cover URLs return 200, and the 20 added titles include 7 Wonders Duel, Patchwork, Kingdomino, Sushi Go!, Spyfall, The Castles of Burgundy, Roll/Race for the Galaxy, Stone Age, Camel Up, Telestrations, Time's Up!, Dixit, Caverna, Kingdom Builder, Le Havre, Lords of Waterdeep, Mage Knight, Descent, and Welcome to the Dungeon.
 - 70/70 `bggMetadata` records from BGG pages; year/player/time use BGG values, with 18 edition notes and BGG titles for Connect Four/Take 5. All entries have 2–4 categories; the four former single-category entries were completed. Blade Runner has no BGG playtime.
 - PWA polish: install prompt, update banner with Refresh (tested v5→v6), offline indicator, 180/192/512 PNG icons plus SVG, and manifest metadata. Offline reload keeps a 1-card shelf with a 246px cover and the 70-game catalog; online restore hides the offline badge.
-- Service worker v7 / asset `20261231a`: app shell precached and covers runtime-cached; updates wait and offer Refresh instead of skipping the page.
+- Service worker v8 / asset `20261231b`: app shell precached and covers runtime-cached; updates wait and offer Refresh instead of skipping the page.
 - Blade Runner corrected to its actual BGG record: 2012, Warp Spawn Games; playtime marked as an estimate.
 - Scan flow stores a 480px JPEG thumbnail in IndexedDB when a photo is attached; changing/removing a photo works; removing a game or clearing the shelf deletes its photo key(s).
+- EXIF-aware thumbnails: `createImageBitmap(file, { imageOrientation: 'from-image' })` with a fallback; an EXIF-rotated 600×200 test stored 160×480, and a normal 800×600 test stored 480×360.
 - Shelf cards and dialogs show covers/thumbnails; export/import still round-trips game data only.
 - Mobile 390×844: no horizontal overflow, images load, dialog is capped at `100vh - 24px` and scrolls when needed.
 - Desktop 1440×1000: no JS errors; dialog fits.

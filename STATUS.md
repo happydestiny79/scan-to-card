@@ -9,6 +9,7 @@ _Updated: 2026-12-31_
 ## What's playable
 - Camera/file → preview → search/manual confirm → persistent card with a note → shelf; tap for details/note; remove/clear.
 - 70-game catalog with BGG IDs, local cover art, metadata, and edition notes; photo thumbnails in IndexedDB; export/import includes game data only (photos stay local).
+- Photo thumbnails use createImageBitmap with EXIF from-image orientation (fallback); an EXIF-rotated 600×200 test stored 160×480, and a normal 800×600 stored 480×360.
 - PWA: install prompt, update banner/Refresh, offline badge, 180/192/512 icons, and offline app-shell/covers after the first load.
 
 ## Build/test status
@@ -41,3 +42,4 @@ _Updated: 2026-12-31_
 - Slice 4 — the details dialog is labeled by its heading, and removing a game asks for confirmation with a warning that its saved photo will be deleted. PR #4, merged as `b24ac74d04cfbd426674bf71d41fc9365933a1ff`; CI `validate` passed (run 53098791159).
 - Slice 5 — search also indexes player counts, play time, and BGG ID, with the placeholder and docs updated; verified “2 players”, “45 min”, “BGG 13”, and a Catan regression. PR #5, merged as `f5fa5d0633104723fb6ae2fe3f4f8df816d6ef70`; CI `validate` passed (run 53099042179).
 - Slice 6 — added a “Browse all 70” catalog view with a searchable grid, 1/2/3–4/5+ player filters, “On shelf” state, and add-without-photo; verified 70 cards, filters, add/duplicate, back navigation, and 390×844 layout. PR #6, merged as `a856a428b7f5a7561dd1bfa319893b7d476c1bc6`; CI `validate` passed (run 53099589214).
+- Slice 7 — photo thumbnails now honor EXIF orientation via createImageBitmap (with fallback); cache bumped to v8 / 20261231b; rotated 600×200 stored 160×480 and normal 800×600 stored 480×360. PR: pending.
